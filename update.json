@@ -1,0 +1,10 @@
+{
+  "id": "thien_dao_thanh_nhan",
+  "version": "1.0.6",
+  "repo": "https://github.com/mikokonmod/vkttmod",
+  "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
+  "sha256": "64b43d4374e3c4304421cd1a6558bed094ff6721873ecf88a335286b75866560",
+  "size": 25855646,
+  "publicKeyUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/public.pem",
+  "updatedAt": "2026-12-18T02:38:24.536390+00:00"
+}
