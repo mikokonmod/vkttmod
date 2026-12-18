@@ -513,7 +513,7 @@ export function registerItemSetHooks({ modApi, tuTien, MOD_ID }) {
         if (typeof combatant.spellPower === "number") combatant.spellPower = Math.round(combatant.spellPower * mult * 100) / 100;
         if (typeof combatant.bodyPower === "number") combatant.bodyPower = Math.round(combatant.bodyPower * mult * 100) / 100;
         if (typeof combatant.toc === "number") combatant.toc = Math.max(1, Math.round(combatant.toc * mult));
-        if (typeof combatant.hoThe === "number") combatant.hoThe = Math.min(0.82, Number(((combatant.hoThe > 0 ? combatant.hoThe * (1 + b.nguLinhHoPct * 0.25) : b.nguLinhHoPct * 0.25)).toFixed(3)));
+        if (typeof combatant.hoThe === "number") { const _tpl = String(fam?.template || fam?.id || combatant?.template || combatant?.id || ""); const _htCap = _tpl.includes("huyen_mieu") ? 0.38 : _tpl.includes("thanh_ca") ? 0.42 : _tpl.includes("quang_co") ? 0.46 : _tpl.includes("am_co") ? 0.50 : _tpl.includes("thu_vuong") ? 0.55 : _tpl.includes("kim_dien") ? 0.62 : _tpl.includes("thien_chieu") ? 0.68 : 0.82; combatant.hoThe = Math.min(_htCap, Number(((combatant.hoThe > 0 ? combatant.hoThe * (1 + b.nguLinhHoPct * 0.25) : b.nguLinhHoPct * 0.25)).toFixed(3))); }
         if (Array.isArray(combatant.chieu)) {
           for (const c of combatant.chieu) {
             if (!c) continue;

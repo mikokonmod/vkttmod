@@ -224,7 +224,7 @@ export function installHdgHoaHinhOverride(m, tt, getRun, isEnabled, getFamId) {
   applyStagePatch();
 
   try {
-    m.on("ready", () => {
+    setTimeout(() => { // no ready event in game API
       applyPortraitPatch();
       applyStagePatch();
       try {

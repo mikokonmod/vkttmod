@@ -995,12 +995,20 @@ export function patchVanillaLuyenCheSubs(modApi, api) {
         const res = orig.apply(this, args);
         if (!Array.isArray(res) || res.length === 0) return res;
         if (_iqCache && _iqCache.has(res)) return _iqCache.get(res);
+        const _sig = res.length + "|" + (res[0]?.id || "") + "|" + (res[res.length - 1]?.id || "");
+        if (globalThis.__tdIqSigCache && globalThis.__tdIqSigCache.has(_sig)) {
+          const cached = globalThis.__tdIqSigCache.get(_sig);
+          if (cached.len === res.length && cached.first === res[0]?.id) {
+            return cached.out || (cached.hasSub ? res.filter((it) => !isSubItemId(it?.id)) : res);
+          }
+        }
         let hasSub = false;
         for (let i = 0; i < res.length; i++) {
           if (isSubItemId(res[i]?.id)) { hasSub = true; break; }
         }
         const out = hasSub ? res.filter((it) => !isSubItemId(it?.id)) : res;
         if (_iqCache) _iqCache.set(res, out);
+        (globalThis.__tdIqSigCache = globalThis.__tdIqSigCache || new Map()).set(_sig, { len: res.length, first: res[0]?.id, hasSub });
         return out;
       };
     });

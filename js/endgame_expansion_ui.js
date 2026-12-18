@@ -1175,12 +1175,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.1.0"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.0"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.1.0");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.0");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1268,7 +1268,37 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
-      ver: "v1.1.0 (Mới nhất)",
+      ver: "v1.2.0 (Mới nhất)",
+      date: "Big Update Tiên Giới: 8 Yêu Tộc (72 loài), 120 vật phẩm mới, sửa 9 đan dược & bế quan",
+      getSections: () => [
+        {
+          title: "Nội dung Tiên Giới mới (v1.2.0)",
+          items: [
+            "Thêm 8 Yêu Tộc Tiên Giới (js/tien_gioi_beasts.js): Hồ, Ưng/Vũ, Hổ/Hung thú, Giao/Long, Quy/Linh giáp, Lang, Viên, Thú/Dị thú — tổng 72 loài từ bậc 6 đến 17, ưu tiên lấp khoảng trống B11–13.",
+            "Thêm 120 vật phẩm Tiên Giới mới (js/tien_gioi_items.js, Phẩm 6–8): 24 nguyên liệu yêu tộc, 16 linh dược, 16 đan dược (gồm Bổ Thiên Tục Đạo Đan, Chân · Thái Hư Đan, Chân · Dưỡng Thần Đan), 20 pháp khí, 14 công pháp, 10 trận bàn (gồm P8 Nghịch Thiên), 12 phù chú (gồm P8 Nghịch Thiên), 8 dị hỏa Tiên Giới (P7–8).",
+            "Nối 4 luồng công thức mới vào Luyện Bảo Đài: Tộc Phẩm Dung Luyện, Thăng Phẩm Vượt Bậc, Ngưng Tụ Dị Hỏa, Phối Chế Trận & Phù.",
+            "Sửa cân bằng hệ số cảnh giới (core/balance/combat.realmFactor) hạ mượt ~10 lần ở B17 cho cả nhân vật & yêu thú.",
+            "Sửa toàn bộ lỗi đăng ký vật phẩm & bí phương Tiên Giới (0 console.error): bổ sung he/dia_hinh cho 16 linh dược, sửa hoa='vu' cho bí phương P8, dung cho 12 phù lục, pham_cap/he cho trận bàn.",
+            "Sửa thu hoạch Linh Điền (thuHoach) & Dược liệu hoang dã (core/world/forage.herbPool/herbsAt) để rơi đủ 16 linh dược Tiên phẩm mới.",
+            "Mở rộng ev.san_yeu sang [-1, 1] để các ô bậc 9, 14, 16 hiện đầy đủ nút Săn yêu & 12 yêu thú tg_* có % chuẩn.",
+            "Tối ưu hiệu năng lớn: cache tenNgan/khopNoi (core/world/noi) và short-circuit + cache eligible (core/encounter/director), xóa đứng máy 5–10s khi di chuyển trên Tiên Giới.",
+            "Bổ sung toàn bộ vật phẩm mod (nguyên liệu, linh dược, đan dược, phù lục, pháp khí, trận bàn, dị hỏa) vào Bảo Khố và Công Pháp vào Tàng Kinh Các của tất cả tông môn (tối đa 50.000 cống hiến).",
+            "Cập nhật bản đồ Tiên Giới: Bách Long Môn làm điểm phi thăng, giữ Lăng Tiêu Bảo Điện & thêm Yêu Đế Thánh Thành (Thập Đại Yêu Vực), tăng mật độ thành và sửa tên 6 đại đạo tràng."
+          ]
+        },
+        {
+          title: "Cân bằng & Sửa lỗi Section 6",
+          items: [
+            "Cập nhật 9 đan dược: Cửu Chuyển Kim Đan (P8 Hoàn Mỹ), Hỗn Nguyên Tử Khí Đan (P8 +500 năm tu vi), Hồng Mông Chứng Đạo Đan (P8 +5% đột phá mọi cảnh giới), Hỗn Nguyên Hợp Đạo Đan (P8 +10 căn cốt/thân pháp/đạo tâm/thần thức, +5 ngộ tính, +100 năm thọ nguyên), Kim Tiên Đan (P7 +100% tốc độ tu luyện 100 năm tới Kim Tiên), Thái Ất Đột Phá Đan (P7 +5% đột phá tới Thái Ất), Thái Hư Đan (P7 +5 thần thức, +50% tốc độ 300 năm), Tiên Nguyên Đan (P7 +3 chỉ số, +1 ngộ tính), Dưỡng Thần Đan (P6 +50% tốc độ 100 năm).",
+            "Thêm dịch vụ Bổ Thiên Tục Đạo (2.500 Công Đức) và Bổ Thiên Tục Đạo Đan chữa tổn thương đạo cơ ở mọi cảnh giới.",
+            "Sửa lỗi bế quan bị khóa tối đa ở 20 năm: từ Hóa Thần trở lên có thể bế quan tới 2.000 năm (kể cả khi bật guard).",
+            "Nerf chỉ số & giới hạn Hộ thể linh thú Ngoại Thần theo đúng thứ tự: cat < aria < light < dark < beast < kim_dien < thien_chieu."
+          ]
+        }
+      ]
+    },
+    {
+      ver: "v1.1.0",
       date: "Sửa lỗi Hộ thể >100%, kéo thả nút Tự Săn, tự cập nhật khi vào game",
       getSections: () => [
         {

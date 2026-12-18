@@ -874,7 +874,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
     }
   };
   try {
-    if (typeof modApi?.on === "function") modApi.on("ready", _tryCloneWhenReady);
+    try { setTimeout(_tryCloneWhenReady, 200); } catch {}
   } catch {}
   let _cloneTries = 0;
   const _cloneTimer = setInterval(() => {
