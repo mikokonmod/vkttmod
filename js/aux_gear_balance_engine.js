@@ -835,7 +835,13 @@ export function registerAuxGearBalance(modApi, tuTien) {
             if (isBoss && maxHp > 0) dmg = Math.min(dmg, maxHp * 0.28);
           }
         } else if (tgtIsPlayer && !atkIsPlayer) {
-          dmg *= (1 + scale * 0.45);
+          // v1.0.9: Kìm sát thương chiêu đơn boss để không one-hit người chơi (nhưng vẫn đau rát ~60–80% HP)
+          const _atkIsBoss = isNtFight || BOSS_NAME_RE.test(String(ctx?.attacker?.ten || ""));
+          dmg *= _atkIsBoss ? 0.78 : (1 + scale * 0.12);
+        }
+        // v1.0.9: Giảm 18% sát thương đòn đồng tâm/linh thú lên Boss (giữ nguyên 100% lên quái thường)
+        if (!atkIsPlayer && ctx?.attacker?.isFamiliar && BOSS_NAME_RE.test(String(ctx?.target?.ten || ""))) {
+          dmg *= 0.82;
         }
       }
       return Math.max(1, Math.round(dmg));
@@ -1179,19 +1185,24 @@ function installCombatSetupPatch() {
             const _m = getBalanceMode(_r);
             const _cg = Number(_r?.nhanVat?.canhGioi || 0);
             const _p = calcPlayerModPower(_r);
-            const _hpMul = Math.min(2.5, Math.max(1.30, 1.30 + _cg * 0.075 + _p * 0.003));
-            const _defMul = Math.min(1.45, 1.10 + (_hpMul - 1.3) * 0.29);
-            const _atkMul = Math.min(1.50, 1.12 + (_hpMul - 1.3) * 0.32);
-            if (_hpMul > 1 && !tran._tdMapScaled) {
+            // v1.0.9: Tách hệ số riêng cho Thường / Tinh Anh / Boss (giữ uy áp = 1.0, không đẩy one-hit)
+            const _baseRatio = Math.min(1, Math.max(0, (_cg - 2) * 0.08 + _p * 0.002));
+            if (!tran._tdMapScaled) {
               tran._tdMapScaled = true;
               for (const _e of tran.dich) {
-                if (!_e || String(_e.id || "").includes("_nt_")) continue;
-                if (Number.isFinite(_e.khiHuyetToiDa)) {
+                if (!_e) continue;
+                const _eid = String(_e.id || "");
+                const _isBoss = _e.muc === "boss" || _e.isBoss || /(_boss_|nt_huyen_mieu|nt_thanh_ca|nt_quang_co|nt_am_co|nt_thu_vuong|nt_kim_dien|nt_thien_chieu|nt_tamamo_)/.test(_eid);
+                const _isElite = !_isBoss && (_e.muc === "tinh_anh" || _e.isElite);
+                const _hpMul = _isBoss ? (2.0 + _baseRatio * 0.5) : _isElite ? (1.8 + _baseRatio * 0.4) : (1.0 + _baseRatio * 0.3);
+                const _defMul = _isBoss ? (1.25 + _baseRatio * 0.2) : _isElite ? (1.20 + _baseRatio * 0.15) : (1.15 + _baseRatio * 0.15);
+                const _atkMul = _isBoss ? 0.72 : _isElite ? 1.05 : 1.0;
+                if (Number.isFinite(_e.khiHuyetToiDa) && !_eid.includes("_nt_")) {
                   _e.khiHuyetToiDa = Math.round(_e.khiHuyetToiDa * _hpMul);
                   _e.khiHuyet = _e.khiHuyetToiDa;
                   if (tran.hp && _e.ma && Array.isArray(tran.hp[_e.ma])) tran.hp[_e.ma] = [_e.khiHuyetToiDa, _e.khiHuyetToiDa];
                 }
-                if (Number.isFinite(_e.hoThe) && _e.hoThe > 0) _e.hoThe = Math.round(_e.hoThe * _defMul);
+                if (Number.isFinite(_e.hoThe) && _e.hoThe > 0 && !_eid.includes("_nt_")) _e.hoThe = Math.round(_e.hoThe * _defMul);
                 if (Number.isFinite(_e.spellPower) && _e.spellPower > 0) _e.spellPower = Math.round(_e.spellPower * _atkMul);
                 if (Array.isArray(_e.chieu)) {
                   _e.chieu = _e.chieu.map((_c) => (_c && typeof _c.uy === "number" ? { ..._c, uy: Math.round(_c.uy * _atkMul * 100) / 100 } : _c));

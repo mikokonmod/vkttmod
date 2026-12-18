@@ -1180,7 +1180,7 @@ export function mountChangelogDom(container) {
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.0.8");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.0.9");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1206,7 +1206,7 @@ export function mountChangelogDom(container) {
           }
           return 0;
         };
-        res = { currentVersion: "1.0.8", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.0.8") > 0), canInGame: false, changedFiles: [] };
+        res = { currentVersion: "1.0.9", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.0.9") > 0), canInGame: false, changedFiles: [] };
       }
 
       if (res.hasUpdate) {

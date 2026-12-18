@@ -4,7 +4,7 @@
 // -> sao lưu bản cũ vào `tdtn-cap-nhat` -> ghi đè vào `tu-tien-mods` -> báo Service Worker `mod-changed`.
 
 const MOD_ID = "thien_dao_thanh_nhan";
-const CURRENT_VERSION = "1.0.8";
+const CURRENT_VERSION = "1.0.9";
 const UPDATE_JSON_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/update.json";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/";
 const PUBLIC_KEY_SPKI_B64 = "MCowBQYDK2VwAyEATDrPP+fZsvZwvfLr+5PKSbJZHZjm8dPOtgBGpsonQH0=";
