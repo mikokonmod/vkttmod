@@ -10,3 +10,11 @@ export const NT_BOSS_SET_SKILLS = {
   "enemy.thien_dao_thanh_nhan_nt_kim_dien": ["Kim Diện Bạch Mao Áp Chế", "Thái Dương Tàn Ảnh"],
   "enemy.thien_dao_thanh_nhan_nt_thien_chieu": ["Thái Dương Chân Hỏa Phần Thiên", "Bát Chỉ Kính Thái Sơ Quang Luân", "Thiên Chiếu Thần Vực"],
 };
+
+export function getNgoaiThanSetSkills(enemyId) {
+  const id = String(enemyId || "");
+  if (NT_BOSS_SET_SKILLS[id]) return NT_BOSS_SET_SKILLS[id];
+  const norm = id.replace(/_pet_/, "_nt_");
+  if (NT_BOSS_SET_SKILLS[norm]) return NT_BOSS_SET_SKILLS[norm];
+  return null;
+}

@@ -2,7 +2,7 @@ if(void 0===globalThis.__tdHcLsCache)globalThis.__tdHcLsCache=null;import{isHard
 // v1.0.9: Quy tắc số cây HP (Break Bar) cố định cho Ngoại Thần / Tamamo / Koyanskaya (KHÔNG hóa thú)
 export function getNgoaiThanHpBars(enemyId) {
   const id = String(enemyId || "");
-  if (/(nt_kim_dien|nt_thien_chieu|nt_tamamo_9(?:_amaterasu)?$)/.test(id)) return 3;
-  if (/(nt_huyen_mieu|nt_thanh_ca|nt_quang_co|nt_am_co|nt_thu_vuong|nt_tamamo_[1-8])/.test(id)) return 2;
+  if (/(?:nt|pet)_(?:kim_dien|thien_chieu|tamamo_9(?:_amaterasu)?$)/.test(id)) return 3;
+  if (/(?:nt|pet)_(?:huyen_mieu|thanh_ca|quang_co|am_co|thu_vuong|tamamo_[1-8])/.test(id)) return 2;
   return 0;
 }

@@ -1175,12 +1175,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.0.6"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.1.0"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.0.9");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.1.0");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1206,7 +1206,7 @@ export function mountChangelogDom(container) {
           }
           return 0;
         };
-        res = { currentVersion: "1.0.9", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.0.9") > 0), canInGame: false, changedFiles: [] };
+        res = { currentVersion: "1.1.0", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.1.0") > 0), canInGame: false, changedFiles: [] };
       }
 
       if (res.hasUpdate) {
@@ -1267,6 +1267,65 @@ export function mountChangelogDom(container) {
   container.append(head);
 
   const versions = [
+    {
+      ver: "v1.1.0 (Mới nhất)",
+      date: "Sửa lỗi Hộ thể >100%, kéo thả nút Tự Săn, tự cập nhật khi vào game",
+      getSections: () => [
+        {
+          title: "Sửa lỗi & hoàn thiện v1.1.0",
+          items: [
+            "Sửa lỗi nghiêm trọng Hộ thể (giáp) bị làm tròn thành 1 (×0 sát thương) hoặc cộng dồn vượt 100% (×-0,39) ở Boss, Tinh Anh và Ngự Linh Hồ trong aux_gear_balance_engine.js, item_sets_engine.js và endgame_expansion_engine.js. Giữ chính xác thập phân và đặt trần an toàn (Boss tối đa 78%, Tinh Anh 72%, thường 65%, người chơi 85%, Ngự Linh Hồ 82%).",
+            "Nút nổi Tự Săn (Auto-Hunt) hỗ trợ kéo thả tự do bằng chuột/cảm ứng, tự giữ trong khung màn hình và lưu vị trí.",
+            "Tự động kiểm tra và tải xuống bản cập nhật mới mỗi khi vào game (chạy nền sau 3 giây, có kiểm tra chữ ký SHA-256/Ed25519, sao lưu & rollback tự động, kèm nút Tải lại sau khi tải xong).",
+            "Đồng bộ phiên bản hiển thị ở tiêu đề Menu Mod và Change Log lên v1.1.0, bổ sung đầy đủ lịch sử Change Log từ v1.0.7 → v1.1.0.",
+            "Nối trực tiếp getNgoaiThanHpBars (2 cây HP Tamamo/Koyanskaya, 3 cây HP Kim Sắc Ngọc Diện/Thiên Chiếu/Tamamo 9 đuôi, không Hóa Thú) và NT_BOSS_SET_SKILLS vào vòng setup trận đấu (_tdMapScaled)."
+          ]
+        }
+      ]
+    },
+    {
+      ver: "v1.0.9",
+      date: "Cân bằng Thường/Tinh Anh/Boss, sửa U Minh & khôi phục Thi/Quỷ",
+      getSections: () => [
+        {
+          title: "Thay đổi v1.0.9",
+          items: [
+            "Tách hệ số cân bằng 3 bậc (giữ uy áp = 1.0): Yêu thú thường (1.0×–1.3× HP, giữ 100% đồng tâm), Tinh anh (1.8×–2.2× HP), Boss (2.0×–2.5× HP, kìm sát thương chiêu đơn 0.78× chống one-hit, giảm 18% sát thương đồng tâm lên Boss).",
+            "Chốt tỉ lệ rơi trứng linh thú Ngoại Thần ở mức 0.01 (1%).",
+            "Sửa U Minh Luyện Hồn Thể (am_hon_2): khi_huyet từ -0.05 về 0, dứt điểm lỗi meridians.bodyHp âm (đã quét toàn bộ 254 thể chất).",
+            "Khôi phục hiệu lực thật cho nguLucSave (familiarDiscount) và undeadBuff (buildFamiliarUnit) của nhánh Âm Hồn thể / Thi Quỷ."
+          ]
+        }
+      ]
+    },
+    {
+      ver: "v1.0.8",
+      date: "Sửa lỗi modifier damage & trần x2.5",
+      getSections: () => [
+        {
+          title: "Sửa lỗi v1.0.8",
+          items: [
+            "Sửa lỗi TypeError: Assignment to constant variable ở modifier damage (aux_gear_balance_engine.js:827: const scale → let scale).",
+            "Đồng bộ trần damage về x2.5."
+          ]
+        }
+      ]
+    },
+    {
+      ver: "v1.0.7",
+      date: "Cấp nền 1–7, dọn console.warn & tự cập nhật trong game",
+      getSections: () => [
+        {
+          title: "Cập nhật v1.0.7",
+          items: [
+            "Sửa bán kính an toàn Triều Ca Đô từ 6000 → 600 đơn vị bản đồ (mZ = 10 = đúng 6.000 dặm), cập nhật slot.json & cap-nen.json lên bậc 7 và gọi infoCache.clear().",
+            "Hạ trần cân bằng độ khó xuống 2.5× HP / 1.45× thủ / 1.50× công.",
+            "Dọn cảnh báo console.warn (4 boss LK, Bát Chỉ Kính P6, Bí Phương Hóa Hình Đan, the_luc_con & thuoc).",
+            "Tích hợp bộ tự cập nhật trực tiếp trong game qua IndexedDB tu-tien-mods (chỉ tải lẻ file thay đổi + sao lưu & rollback)."
+          ]
+        }
+      ]
+    },
     {
       ver: "v1.0.6",
       date: "Cân bằng 3x & Nền Hạ Giới 7 bậc",

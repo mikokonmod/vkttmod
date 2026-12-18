@@ -4,7 +4,7 @@
 // -> sao lưu bản cũ vào `tdtn-cap-nhat` -> ghi đè vào `tu-tien-mods` -> báo Service Worker `mod-changed`.
 
 const MOD_ID = "thien_dao_thanh_nhan";
-const CURRENT_VERSION = "1.0.9";
+const CURRENT_VERSION = "1.1.0";
 const UPDATE_JSON_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/update.json";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/";
 const PUBLIC_KEY_SPKI_B64 = "MCowBQYDK2VwAyEATDrPP+fZsvZwvfLr+5PKSbJZHZjm8dPOtgBGpsonQH0=";
@@ -300,4 +300,78 @@ export function initAutoUpdateGuard() {
     rollbackPrevious,
     verToNum,
   };
+
+  // Tự động kiểm tra & tải xuống bản cập nhật mới mỗi khi vào game
+  if (!isFreshInstall && typeof window !== "undefined" && typeof document !== "undefined") {
+    const SESSION_KEY = "tdtn_autoupd_checked";
+    let alreadyChecked = false;
+    try { alreadyChecked = sessionStorage.getItem(SESSION_KEY) === "1"; } catch {}
+    if (!alreadyChecked) {
+      setTimeout(async () => {
+        try {
+          if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+          const info = await checkForUpdate();
+          try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
+          if (!info?.hasUpdate || !info?.canInGame || !info?.remote) return;
+
+          const TOAST_ID = "tdtn-autoupd-toast";
+          const showToast = (text, readyVer = null) => {
+            try {
+              let box = document.getElementById(TOAST_ID);
+              if (!box) {
+                box = document.createElement("div");
+                box.id = TOAST_ID;
+                box.style.cssText = [
+                  "position:fixed",
+                  "top:12px",
+                  "left:50%",
+                  "transform:translateX(-50%)",
+                  "z-index:10050",
+                  "background:#261a11",
+                  "color:#f8e8c8",
+                  "border:1.5px solid #c8a258",
+                  "border-radius:10px",
+                  "padding:8px 12px",
+                  "font-size:12px",
+                  "box-shadow:0 4px 16px rgba(0,0,0,.45)",
+                  "display:flex",
+                  "align-items:center",
+                  "gap:8px",
+                  "max-width:92vw",
+                  "flex-wrap:wrap",
+                ].join(";");
+                document.body.appendChild(box);
+              }
+              box.replaceChildren();
+              const span = document.createElement("span");
+              span.textContent = text;
+              box.appendChild(span);
+              if (readyVer) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.textContent = "Tải lại";
+                btn.style.cssText = "padding:3px 10px;border-radius:6px;border:1px solid #4ade80;background:#1e4d2b;color:#fff;font-weight:700;cursor:pointer;font-size:12px";
+                btn.onclick = () => location.reload();
+                box.appendChild(btn);
+              }
+              const closeBtn = document.createElement("button");
+              closeBtn.type = "button";
+              closeBtn.textContent = "×";
+              closeBtn.style.cssText = "padding:0 6px;border:none;background:transparent;color:#d6c09a;font-weight:700;cursor:pointer;font-size:15px";
+              closeBtn.onclick = () => box.remove();
+              box.appendChild(closeBtn);
+            } catch {}
+          };
+
+          showToast(`🔄 Đang tự tải cập nhật Thiên Đạo Thánh Nhân v${info.remote.version}...`);
+          const res = await downloadAndInstallUpdate(info.remote, (msg) => {
+            showToast(`🔄 ${msg}`);
+          });
+          showToast(`✅ Đã tải xong v${res.version} (${res.changedCount} file). Tải lại để áp dụng.`, res.version);
+        } catch (err) {
+          console.warn("[TDTN AutoUpdate] Kiểm tra/tải tự động thất bại:", err?.message || err);
+        }
+      }, 3000);
+    }
+  }
 }

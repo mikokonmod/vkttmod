@@ -1,42 +1,134 @@
 {
-  "version": "1.0.9",
+  "version": "1.1.0",
   "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
   "publicKeyUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/public.pem",
-  "sha256": "53c6e1447db0603c412cf9368eb90fc15eacfe360902cf7c572a70db9b6cec79",
-  "signature": "EEI/NA8dkwqgnNg3NpWDitynSPfqJqqouVy1Xzcq+XPmaqtPAbwwbgY6gXSm9wY7CaubCOm4fcA/SJDT9pzoDg==",
-  "manifestSig": "GFnlrO+hBstTYBXxygpzfwiyVaUeRGTZBk6oIPwrkfOWGOFw8W0Q5LiFDtNOhzOSJ8bdAevRrsIgV0aRMEUJCg==",
-  "notes": "v1.0.9: Tách cân bằng Thường/Tinh Anh/Boss (chống one-hit, giảm 18% dmg đồng tâm lên Boss), Break Bar 2–3 (không Hóa Thú), chiêu bộ Ngoại Thần, drop trứng 1%, sửa U Minh Luyện Hồn Thể (khi_huyet: -0.05 -> 0) và khôi phục nguLucSave + undeadBuff.",
+  "sha256": "56f85c65fd349fcfe45fede4dd0b81c2956b42043d74c4d2a72539ea102de2c4",
+  "notes": "v1.1.0: Sửa lỗi Hộ thể >100% (×0 / ×-0,39) ở Boss, Tinh Anh & Ngự Linh Hồ; nút nổi Tự Săn kéo thả & lưu vị trí; tự kiểm tra & tải cập nhật khi vào game; đồng bộ Change Log v1.0.7–v1.1.0.",
   "remove": [],
   "files": {
-    "bloodlines.yaml": "ZX7FHK1k/XLhojZHGm3ryjN1XKOEFCEb9djDSB4Z/2Q=",
-    "main.js": "GgX+BA7puRXiG0yL257IHvMuGBvgisQGD51fAmAz730=",
-    "mod.yaml": "C1XQVU57XLsT3iQylBfghOmbJSxMMz/u2Y1UnlgS23c=",
-    "ha_gioi/data/cap-nen.json": "qDRgE08blIznNIEfgLqDtbegIZeT6EmOIaiSiMn2p1A=",
-    "ha_gioi/data/slot.json": "bkkWSKpfumzBXpfhLsvPyLKt5bC2BLVDaoJ1ri7jruU=",
-    "js/asset_bundle.js": "d4wwkcf3eB9whbdji70z3f86kk6zofPVry1dSltiTqo=",
-    "js/auto_hunt_engine.js": "UaVRSo+GfSsTyeEChJfaeY+R3zbyYKoXG4yzZF5sHGc=",
-    "js/auto_update_engine.js": "8nYjntzbcO/juM+wG+T5JG7wBXfHbofkaLQWUKQWN+E=",
-    "js/aux_gear_balance_engine.js": "MYIa599hBOoZT19vwtoLeeKoDtfzBRQOI0LWO+oaoLw=",
-    "js/chung_dao_engine.js": "XnLIdZx41WzYv6trJ8hIkHsd/cP18uxrk4gfWaeeXGg=",
-    "js/cong_duc_engine.js": "AURjp4ygk2Gr/bMTFSuS+j0BPymzvRmh7zalxgwsgGs=",
-    "js/endgame_expansion_engine.js": "wxXQJT2L9fmrZqn0CPKeXuLyrvqcVKiLTL8njNO+J7A=",
-    "js/endgame_expansion_ui.js": "6Atmd0uvlTOvk4OYXSqC4OgPB9tKhhkHSlxADTz6xFo=",
-    "js/hardcore_battle_engine.js": "1/Lnbu/Lq3sCTm9x728gZZj/HqKZXiUoBGjp6y0XcBY=",
-    "js/hoa_hinh_hdg.js": "KXRb9YEBvPpO3QmwvDyI320O+rkp8xCNrPkijiWZXXU=",
-    "js/hong_hoang_lore.js": "NsVCrBCR+zB0GoshAhp5LEGSk5+iRbZ3lXJmSktdut0=",
-    "js/htt_compat_engine.js": "u+T8MQL76L9AHRJYIuZOchGnqaVPrWLoigyJwxR635c=",
-    "js/item_sets_engine.js": "H/XroFFy/r2IybgtndyCueJHZWZ75T/F9MY+fJwTjok=",
-    "js/luyen_hu_items.js": "6m0B0lGq7i210/4iL3L+h6IyPQK2NjoC/nHuZ3QMCqI=",
-    "js/ngoai_than_engine.js": "XWy56j23siU0BOxT1qyi5vejxilmxd+nMSPIH+dNF0Y=",
-    "js/perf_monitor.js": "+4sha85udX58bjkGVjxklZYS0KJXJw+/riRS0VrlIOc=",
-    "js/phi_thang.js": "VIwGpxzE0xVqYHD5awvLX/YWZ/dtVRR1BS3krSdMzJk=",
-    "js/physiques.js": "MQthpelmO4jbv+YvLV0TULg5YQh9uyZdoLENgjfsTbM=",
-    "js/qol_codex_engine.js": "PQsPahmSwxnOO+WzWnVQWXDjiy9j4PBDQ2Mp98M4NBY=",
-    "js/qol_community_engine.js": "fQ2hElKdczPalK4Hrxx1Rx/8Tt4+PDCTldR2GPlFj88=",
-    "js/sec_core.js": "t44YNaybf1P6VdYn8IG6/ZgSnSzyYE2S6q74DQvR1tQ=",
-    "js/tamamo_difficulty.js": "0kR5OYSlFYSx1Tl9rloH8o9RO0J3Wpt48kXN4Rc6Z5Y=",
-    "js/tra_on.js": "GiBCh/Hl7VT/bZXAoEPZDo/pfYxGXTRh0Pffcjjm6a4=",
-    "js/ui_panel.js": "b81bQbwVJ7Gon/fbwjOdSroFcRgUd3V0mMM5GyJjzvA=",
-    "js/vo_nhai_uyen_engine.js": "+fx6qemNmqoaCARX8AXNAKe7b5IXOhf13+lldflAyts="
-  }
+    "bloodlines.yaml": {
+      "sha256": "657ec51cad64fd72e1a236471a6debca33755ca38414211bf5d8c3481e19ff64",
+      "size": 8070
+    },
+    "ha_gioi/data/cap-nen.json": {
+      "sha256": "a83460134f1b948ce734811f80ba83b5b7a0219793e8498e21a89288c9f6a750",
+      "size": 114797
+    },
+    "ha_gioi/data/slot.json": {
+      "sha256": "6e491648aa5fba6cc15e97e12ecbcfc8b2ade5b0b604b5436a8275ae2ee3aee5",
+      "size": 166435
+    },
+    "js/asset_bundle.js": {
+      "sha256": "778c3091c7f7781f7085b7638bbd33ddff3a924eb3a1f3d5af2d5d4a5b624eaa",
+      "size": 1559
+    },
+    "js/auto_hunt_engine.js": {
+      "sha256": "911bb170efa3e6d04ffff6243dc895ed9539f204c38fa1cc1c6fc15a0c16e375",
+      "size": 69435
+    },
+    "js/auto_update_engine.js": {
+      "sha256": "f9a448fbdbe914318a8abe72c6fa87c01175589d9dc3966f909c8a42c1ff393b",
+      "size": 13190
+    },
+    "js/aux_gear_balance_engine.js": {
+      "sha256": "fa85c7209a6907ce0186565d37ced8ed7bb8eaa3a0759a528a03ae517cdb01c4",
+      "size": 61661
+    },
+    "js/chung_dao_engine.js": {
+      "sha256": "5e72c8759c78d56cd8bfab6b27c848907b1dfdc3f5f2ec6b93881f59a79e5c68",
+      "size": 21941
+    },
+    "js/cong_duc_engine.js": {
+      "sha256": "014463a78ca09361abfdb313152b92fa3d013f29b3bd19a1ef36a5c60c2c806b",
+      "size": 25209
+    },
+    "js/endgame_expansion_engine.js": {
+      "sha256": "2d2b7ef0cb3949e2cb3bfa3c9ce5298cbfe271827b18c858080c128c31428bdb",
+      "size": 72434
+    },
+    "js/endgame_expansion_ui.js": {
+      "sha256": "e166757043c9ca9fe8039d84c46e6a8c9351f30ee270250057765bc087c79af5",
+      "size": 84447
+    },
+    "js/hardcore_battle_engine.js": {
+      "sha256": "abec50d9a31a8e712ac0140417a00a3bf734c6e701d52d32ed28a7838625aba4",
+      "size": 22430
+    },
+    "js/hoa_hinh_hdg.js": {
+      "sha256": "29745bf58101bcfa4edd09b0bc3c88df6d0efab929f3108dacf9228e25995d75",
+      "size": 7922
+    },
+    "js/hong_hoang_lore.js": {
+      "sha256": "36c542ac1091fb30741a8b21021a792c4192939fa245b6779572664a4b5dbadd",
+      "size": 89447
+    },
+    "js/htt_compat_engine.js": {
+      "sha256": "bbe4fc3102fbe8bf401d125822e64e7211a7a9a54fad62e88a0c89c3147adf97",
+      "size": 4918
+    },
+    "js/item_sets_engine.js": {
+      "sha256": "8ff88907b2f8c0115544a5a3654da0f7b18f8695f2e67ec1e6e7f9e202e98519",
+      "size": 32346
+    },
+    "js/luyen_hu_items.js": {
+      "sha256": "ea6d01d251aaee2db5d3fe222f72fe87a2323d02b6363a02fe71ee67740c0aa2",
+      "size": 92765
+    },
+    "js/ngoai_than_engine.js": {
+      "sha256": "cd0057bf1b6adc0ee060c8e53ffbdbbc3728897562dc4343be867608af6fc75c",
+      "size": 154379
+    },
+    "js/perf_monitor.js": {
+      "sha256": "fb8b216bce6e757e7c6e3906563c64959612d0a257270fbfae2452d15ae520e7",
+      "size": 9558
+    },
+    "js/phi_thang.js": {
+      "sha256": "548c06a71cc4d3156a6070f96b0bcb5ff61667f76d551475052de4ad274ccc99",
+      "size": 15855
+    },
+    "js/physiques.js": {
+      "sha256": "310b61a5e9663b88dbbfe62f2d5d1350b83961087dbb265da0b10d8237ec4db3",
+      "size": 257213
+    },
+    "js/qol_codex_engine.js": {
+      "sha256": "3d0b0f6a1992c319ce3be5b35a75505970e38b2f63e0f043436329f7c3383416",
+      "size": 39595
+    },
+    "js/qol_community_engine.js": {
+      "sha256": "7d0da112529d7333da94ae07af1c75471ffc4ede3e3c309395d47618f9458fcf",
+      "size": 46122
+    },
+    "js/sec_core.js": {
+      "sha256": "b78e1835ac9b7f53fa55d627f081bafd98129d2cf2604d92eaaef80d0bd1d6d4",
+      "size": 3510
+    },
+    "js/tamamo_difficulty.js": {
+      "sha256": "d244793984a51584b1d5397dae5a07f28f513b42775a9b78f245cde1173a6796",
+      "size": 11838
+    },
+    "js/tra_on.js": {
+      "sha256": "1a204287f1e5ed54ff6d95c0a043d90e8fe97d8c465d3461d0f7df7238e6e9ae",
+      "size": 4753
+    },
+    "js/ui_panel.js": {
+      "sha256": "6fcd5b41bc1527b1a89ff7dbc2339d4aba0571181477757498c3391b2263cef0",
+      "size": 182629
+    },
+    "js/vo_nhai_uyen_engine.js": {
+      "sha256": "f9fc7aa9e98d9aaa1a080457f005cd00a7bb6f92173a17f5dfe96575f940cadb",
+      "size": 68062
+    },
+    "main.js": {
+      "sha256": "7651f96748192782c546ee36375ab6853f43e7e529ae032045064403fd4c7dc8",
+      "size": 354219
+    },
+    "mod.yaml": {
+      "sha256": "fcf658347197c26426aa2bd4f789afdfcb4066a906a64234a1850bc948c8e156",
+      "size": 3541
+    }
+  },
+  "updatedAt": "2026-12-18T11:11:30Z",
+  "size": 25857827,
+  "signature": "LX2u58YqRc2Oo5sUJcjSdOWhwTMExHAjy7vfO6PADiX70Fg6NIaMtpihPBZcskwIgmWF0K5ftzuYYE5lS81iBA==",
+  "manifestSig": "YcSpOu6qpHaFVTfRaUibD9eYKXO2FeYhGgzaWNMKxZq7H80iTFP3ocg6B5PvEqHVa3P/QWb4DdwiOkerd9R9Cg=="
 }

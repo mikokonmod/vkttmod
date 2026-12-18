@@ -1,3 +1,5 @@
+import { getNgoaiThanHpBars } from "./hardcore_battle_engine.js";
+import { NT_BOSS_SET_SKILLS, getNgoaiThanSetSkills } from "./ngoai_than_engine.js";
 // aux_gear_balance_engine.js
 // Hệ thống Phụ Trợ nâng cấp bằng phôi/EXP (Dụng cụ nghề, Phương tiện gộp 1 cấp, Trận bàn theo loại,
 // Trữ vật dung hợp + mở kho từ xa), Cân bằng 3 mức độ khó (Soft Scaling + HP Phase Gate),
@@ -561,7 +563,38 @@ function installCombatElementPatch() {
       _skipElementalFlag = isNT;
       _elementalAmp = isNT ? 1 : (mode === "khieu_chien" ? 1.35 : (mode === "can_bang" ? 1.2 : 1.0));
       try {
-        return origSat.call(this, combat, attacker, target, ...rest);
+        const res = origSat.call(this, combat, attacker, target, ...rest);
+        // v1.1.0: Thực thi Break Bar thật — chặn chết khi còn thanh máu, hồi đầy khí huyết & ghi nhật ký trận
+        if (target && Number.isFinite(target._tdBarLeft) && target._tdBarLeft > 1 && Number.isFinite(target.khiHuyet) && target.khiHuyet > 0) {
+          const dmgVal = typeof res === "number"
+            ? res
+            : (res && typeof res === "object" ? Number(res.dmg ?? res.satThuong ?? res.sat ?? res.final ?? 0) : 0);
+          if (Number.isFinite(dmgVal) && dmgVal >= target.khiHuyet) {
+            target._tdBarLeft -= 1;
+            const maxHp = Math.max(1, Number(target.khiHuyetToiDa || target.khiHuyet));
+            target.khiHuyet = maxHp;
+            if (combat && combat.hp && target.ma && Array.isArray(combat.hp[target.ma])) {
+              combat.hp[target.ma][0] = maxHp;
+            }
+            if (Array.isArray(target.hieuUng)) {
+              target.hieuUng = target.hieuUng.filter((h) => !(h && (h.xau || h.debuff)));
+            }
+            if (Array.isArray(target.debuffs)) target.debuffs = [];
+            const msg = `⚔️ [${target.ten || target.id}] VỠ THANH MÁU! (Còn ${target._tdBarLeft}/${target._tdNtBars || target._tdBarLeft + 1} thanh) — Hồi đầy khí huyết, giải trừ bất lợi!`;
+            if (combat && Array.isArray(combat.nhatKy)) combat.nhatKy.push(msg);
+            if (typeof res === "number") return 0;
+            if (res && typeof res === "object") {
+              const out = { ...res };
+              if (typeof out.dmg === "number") out.dmg = 0;
+              if (typeof out.satThuong === "number") out.satThuong = 0;
+              if (typeof out.sat === "number") out.sat = 0;
+              if (typeof out.final === "number") out.final = 0;
+              return out;
+            }
+            return 0;
+          }
+        }
+        return res;
       } finally {
         _skipElementalFlag = prevSkip;
         _elementalAmp = prevAmp;
@@ -1202,8 +1235,27 @@ function installCombatSetupPatch() {
                   _e.khiHuyet = _e.khiHuyetToiDa;
                   if (tran.hp && _e.ma && Array.isArray(tran.hp[_e.ma])) tran.hp[_e.ma] = [_e.khiHuyetToiDa, _e.khiHuyetToiDa];
                 }
-                if (Number.isFinite(_e.hoThe) && _e.hoThe > 0 && !_eid.includes("_nt_")) _e.hoThe = Math.round(_e.hoThe * _defMul);
+                if (Number.isFinite(_e.hoThe) && _e.hoThe > 0 && !_eid.includes("_nt_")) {
+                  const _hoCap = _isBoss ? 0.78 : _isElite ? 0.72 : 0.65;
+                  _e.hoThe = _e.hoThe <= 1.5
+                    ? Math.min(_hoCap, Number((_e.hoThe * _defMul).toFixed(3)))
+                    : Math.round(_e.hoThe * _defMul);
+                }
                 if (Number.isFinite(_e.spellPower) && _e.spellPower > 0) _e.spellPower = Math.round(_e.spellPower * _atkMul);
+                // v1.1.0: Áp Break Bar 2–3 (không Hóa Thú) và bộ chiêu theo trang bị Ngoại Thần trực tiếp vào trận
+                const _ntBars = getNgoaiThanHpBars(_eid);
+                if (_ntBars > 0) {
+                  _e._tdNtBars = _ntBars;
+                  _e._tdBarLeft = _ntBars;
+                  if (!Number.isFinite(_e.bars) || _e.bars < _ntBars) _e.bars = _ntBars;
+                  if (!Number.isFinite(_e.breakBars) || _e.breakBars < _ntBars) _e.breakBars = _ntBars;
+                }
+                const _setSk = getNgoaiThanSetSkills(_eid);
+                if (_setSk && !_e._tdSetSkillsApplied) {
+                  _e._tdSetSkillsApplied = true;
+                  _e._setSkills = _setSk;
+                  // Không chèn object chiêu chưa đăng ký vào _e.chieu vì HUD (ldn) tra content.skills.get(id).ten sẽ bị sập!
+                }
                 if (Array.isArray(_e.chieu)) {
                   _e.chieu = _e.chieu.map((_c) => (_c && typeof _c.uy === "number" ? { ..._c, uy: Math.round(_c.uy * _atkMul * 100) / 100 } : _c));
                 }

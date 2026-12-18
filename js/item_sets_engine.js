@@ -478,7 +478,7 @@ export function registerItemSetHooks({ modApi, tuTien, MOD_ID }) {
     if (b.spellPct > 0 && typeof val.spellPower === "number") val.spellPower = Math.round(val.spellPower * (1 + b.spellPct));
     if (b.bodyPct > 0 && typeof val.bodyPower === "number") val.bodyPower = Math.round(val.bodyPower * (1 + b.bodyPct));
     if (b.speedPct > 0 && typeof val.toc === "number") val.toc = Math.round(val.toc * (1 + b.speedPct));
-    if (b.hoThe > 0) val.hoThe = Number((Number(val.hoThe || 0) + b.hoThe).toFixed(3));
+    if (b.hoThe > 0) val.hoThe = Math.min(0.85, Number((Number(val.hoThe || 0) + b.hoThe).toFixed(3)));
     if (b.khangTamMa > 0) val.khangTamMa = Number((Number(val.khangTamMa || 0) + b.khangTamMa).toFixed(3));
     if (b.anTuc > 0) val.anTuc = Number(val.anTuc || 0) + b.anTuc;
     return val;
@@ -513,7 +513,7 @@ export function registerItemSetHooks({ modApi, tuTien, MOD_ID }) {
         if (typeof combatant.spellPower === "number") combatant.spellPower = Math.round(combatant.spellPower * mult * 100) / 100;
         if (typeof combatant.bodyPower === "number") combatant.bodyPower = Math.round(combatant.bodyPower * mult * 100) / 100;
         if (typeof combatant.toc === "number") combatant.toc = Math.max(1, Math.round(combatant.toc * mult));
-        if (typeof combatant.hoThe === "number") combatant.hoThe = Number((combatant.hoThe + b.nguLinhHoPct).toFixed(3));
+        if (typeof combatant.hoThe === "number") combatant.hoThe = Math.min(0.82, Number(((combatant.hoThe > 0 ? combatant.hoThe * (1 + b.nguLinhHoPct * 0.25) : b.nguLinhHoPct * 0.25)).toFixed(3)));
         if (Array.isArray(combatant.chieu)) {
           for (const c of combatant.chieu) {
             if (!c) continue;

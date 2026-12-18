@@ -736,7 +736,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
 
   try {
     const ntsEnemies = NT_SEASON_BOSSES.map((b) => ({
-      id: b.enemyId, ten: b.name, loai: "yeu_thu", tag: ["noi_bo"], dia_hinh: [],
+      id: b.enemyId, ten: b.name, loai: "ngoai_than", muc: "boss", tag: ["boss", "noi_bo", "ngoai_than"], dia_hinh: [],
       canh_gioi: Math.min(12, b.realmVal), he: ["am"],
       chi_so: { khi_huyet_max: b.baseHp, phap_luc: b.baseAtk, ho_the: b.baseDef, toc_do: 120 + b.idx * 25 },
       mo_ta: b.title,
@@ -761,6 +761,126 @@ export function registerEndgameExpansion(modApi, tuTien) {
     if (!run.modData[EE_MOD_ID]) run.modData[EE_MOD_ID] = {};
     return run.modData[EE_MOD_ID];
   };
+
+
+  // v1.1.0: Nhân bản yêu thú thường Ngũ giai sang Lục giai (6) & Thất giai (7) + đảm bảo ev.san_yeu phủ rung/dong/nui
+  const _ensureHuntBeastsAndTerrains = () => {
+    try {
+      const tt = tuTien || globalThis.tuTien;
+      let _content = null;
+      try { _content = tt?.content; } catch { return; }
+      const enemies = _content?.enemies;
+      if (enemies && typeof enemies.values === "function" && typeof enemies.set === "function" && !globalThis.__tdBeast67Cloned) {
+        globalThis.__tdBeast67Cloned = true;
+
+        const pickByToc = (srcTier) => {
+          const byToc = new Map();
+          for (const en of enemies.values()) {
+            if (!en || en.loai !== "yeu_thu" || en.muc === "boss") continue;
+            if (Number(en.canh_gioi) !== srcTier) continue;
+            const id = String(en.id || "");
+            if (/(_nt_|_nts_|_pet_|_sst_|_v2_boss_|_lk_boss_|_luc_giai|_that_giai)/.test(id)) continue;
+            const tags = Array.isArray(en.tag) ? en.tag : [];
+            if (tags.includes("boss") || tags.includes("noi_bo")) continue;
+            const toc = String(en.toc || "").trim();
+            if (!toc) continue;
+            if (!byToc.has(toc)) byToc.set(toc, en);
+          }
+          // Luôn đảm bảo có Hồ tộc ("ho")
+          if (!byToc.has("ho")) {
+            for (const en of enemies.values()) {
+              if (!en || en.loai !== "yeu_thu" || en.muc === "boss") continue;
+              if (String(en.toc || "") !== "ho") continue;
+              const id = String(en.id || "");
+              if (/(_nt_|_nts_|_pet_|_sst_|_v2_boss_|_lk_boss_|_luc_giai|_that_giai)/.test(id)) continue;
+              byToc.set("ho", en);
+              break;
+            }
+          }
+          const out = [];
+          if (byToc.has("ho")) out.push(byToc.get("ho"));
+          for (const [toc, en] of byToc.entries()) {
+            if (toc === "ho") continue;
+            if (out.length >= 15) break;
+            out.push(en);
+          }
+          return out;
+        };
+
+        const remapDrops = (origRoi, targetTier) => {
+          const mult = targetTier >= 7 ? 2.2 : 1.6;
+          if (!Array.isArray(origRoi) || !origRoi.length) {
+            return [
+              { linh_thach: targetTier >= 7 ? 7000 : 2500 },
+              { tu_vi: targetTier >= 7 ? 12 : 8 },
+            ];
+          }
+          return origRoi.map((d) => {
+            if (!d || typeof d !== "object") return d;
+            const out = { ...d };
+            if (typeof out.linh_thach === "number") out.linh_thach = Math.round(out.linh_thach * mult);
+            if (typeof out.tu_vi === "number") out.tu_vi = Math.round(out.tu_vi * mult);
+            if (out.if && typeof out.if === "object" && typeof out.if.canh_gioi === "string") {
+              out.if = { ...out.if, canh_gioi: `<= ${targetTier}` };
+            }
+            return out;
+          });
+        };
+
+        // Tứ giai (4) -> Lục giai (6), Ngũ giai (5) -> Thất giai (7)
+        for (const [srcTier, dstTier, suffix, prefix] of [
+          [4, 6, "_luc_giai", "Thiên Yêu"],
+          [5, 7, "_that_giai", "Cổ Yêu"],
+        ]) {
+          const picked = pickByToc(srcTier);
+          for (const b of picked) {
+            const newId = `${b.id}${suffix}`;
+            if (enemies.has(newId)) continue;
+            const baseName = String(b.ten || b.id).replace(/\s*\((Lục|Thất) Giai\)\s*/g, "").trim();
+            const clone = {
+              ...b,
+              id: newId,
+              ten: `${prefix} · ${baseName}`,
+              canh_gioi: dstTier,
+              loai: "yeu_thu",
+              muc: b.muc && b.muc !== "boss" ? b.muc : "thuong",
+              dia_hinh: Array.isArray(b.dia_hinh) ? [...b.dia_hinh] : [],
+              he: Array.isArray(b.he) ? [...b.he] : [],
+              chieu: Array.isArray(b.chieu) ? [...b.chieu] : [],
+              roi: remapDrops(b.roi, dstTier),
+              // Giữ nguyên ngoại hình gốc
+              hinh: b.hinh || b.anh || b.id,
+              _tdClonedFrom: b.id,
+            };
+            enemies.set(newId, clone);
+          }
+        }
+      }
+    } catch (e) {
+      console.warn("[TDTN] _ensureHuntBeastsAndTerrains:", e);
+    }
+  };
+  // Chỉ truy cập tuTien.content khi game đã vào pha ready (tránh lỗi "tuTien.content chỉ có từ pha ready")
+  const _tryCloneWhenReady = () => {
+    if (globalThis.__tdBeast67Cloned) return true;
+    try {
+      const tt = tuTien || globalThis.tuTien;
+      if (!tt) return false;
+      if (typeof tt.phase === "string" && tt.phase !== "ready") return false;
+      _ensureHuntBeastsAndTerrains();
+      return !!globalThis.__tdBeast67Cloned;
+    } catch {
+      return false;
+    }
+  };
+  try {
+    if (typeof modApi?.on === "function") modApi.on("ready", _tryCloneWhenReady);
+  } catch {}
+  let _cloneTries = 0;
+  const _cloneTimer = setInterval(() => {
+    _cloneTries += 1;
+    if (_tryCloneWhenReady() || _cloneTries >= 30) clearInterval(_cloneTimer);
+  }, 500);
 
   // Khởi động DOM observer ngay lập tức + fallback khi body sẵn sàng
   try {
@@ -798,7 +918,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
           }
         }
       } catch (e) {
-        console.warn("[TDTN nt placeActivities]", e);
+        if (!String(e?.message || e).includes("pha ready")) console.warn("[TDTN nt placeActivities]", e);
       }
       return arr;
     });
@@ -843,7 +963,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
         if (b.flat_khi_huyet && Number.isFinite(val.khi_huyet_max)) val.khi_huyet_max += b.flat_khi_huyet;
         if (b.flat_toc_do && Number.isFinite(val.toc_do)) val.toc_do += b.flat_toc_do;
         if (b.phap_luc_pct > 0 && Number.isFinite(val.phap_luc)) val.phap_luc = Math.round(val.phap_luc * (1 + b.phap_luc_pct));
-        if (b.ho_the_pct > 0 && Number.isFinite(val.ho_the)) val.ho_the = Math.round(val.ho_the * (1 + b.ho_the_pct));
+        if (b.ho_the_pct > 0 && Number.isFinite(val.ho_the)) val.ho_the = val.ho_the <= 1.5 ? Math.min(0.85, Number((val.ho_the * (1 + b.ho_the_pct)).toFixed(3))) : Math.round(val.ho_the * (1 + b.ho_the_pct));
         if (b.khi_huyet_pct > 0 && Number.isFinite(val.khi_huyet_max)) val.khi_huyet_max = Math.round(val.khi_huyet_max * (1 + b.khi_huyet_pct));
         if (b.toc_do_pct > 0 && Number.isFinite(val.toc_do)) val.toc_do = Math.round(val.toc_do * (1 + b.toc_do_pct));
         if (b.liem_tuc > 0) {
@@ -896,7 +1016,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
               ta.khiHuyet = Math.min(ta.khiHuyetToiDa, Number(ta.khiHuyet || 0) + b.flat_khi_huyet);
             }
             if (b.phap_luc_pct > 0 && Number.isFinite(ta.phapLuc)) ta.phapLuc = Math.round(ta.phapLuc * (1 + b.phap_luc_pct));
-            if (b.ho_the_pct > 0 && Number.isFinite(ta.hoThe)) ta.hoThe = Math.round(ta.hoThe * (1 + b.ho_the_pct));
+            if (b.ho_the_pct > 0 && Number.isFinite(ta.hoThe)) ta.hoThe = ta.hoThe <= 1.5 ? Math.min(0.85, Number((ta.hoThe * (1 + b.ho_the_pct)).toFixed(3))) : Math.round(ta.hoThe * (1 + b.ho_the_pct));
             if (b.khi_huyet_pct > 0 && Number.isFinite(ta.khiHuyetToiDa)) {
               ta.khiHuyetToiDa = Math.round(ta.khiHuyetToiDa * (1 + b.khi_huyet_pct));
               ta.khiHuyet = Math.min(ta.khiHuyetToiDa, Math.round(Number(ta.khiHuyet || 0) * (1 + b.khi_huyet_pct)));

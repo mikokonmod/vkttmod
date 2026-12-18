@@ -1295,11 +1295,88 @@ export function createAutoHuntEngine(api, helpers = {}) {
         "color:#f8e8c8",
         "font-size:12px",
         "font-weight:700",
-        "cursor:pointer",
+        "cursor:grab",
+        "user-select:none",
+        "-webkit-user-select:none",
+        "touch-action:none",
         "box-shadow:0 3px 10px rgba(0,0,0,.35)",
         "display:none",
       ].join(";");
-      b.onclick = () => toggle();
+      const PILL_POS_KEY = "mod:thien_dao_thanh_nhan:ah_pill_pos";
+      const clampPos = (left, top) => {
+        const w = b.offsetWidth || 100;
+        const h = b.offsetHeight || 32;
+        const maxL = Math.max(8, (window.innerWidth || 360) - w - 8);
+        const maxT = Math.max(8, (window.innerHeight || 640) - h - 8);
+        return {
+          left: Math.min(maxL, Math.max(8, Math.round(left))),
+          top: Math.min(maxT, Math.max(8, Math.round(top))),
+        };
+      };
+      const applyPos = (pos) => {
+        const p = clampPos(pos.left, pos.top);
+        b.style.right = "auto";
+        b.style.bottom = "auto";
+        b.style.left = `${p.left}px`;
+        b.style.top = `${p.top}px`;
+        return p;
+      };
+      try {
+        const savedPos = JSON.parse(localStorage.getItem(PILL_POS_KEY) || "null");
+        if (savedPos && Number.isFinite(savedPos.left) && Number.isFinite(savedPos.top)) {
+          applyPos(savedPos);
+        }
+      } catch {}
+      let dragActive = false, dragMoved = false, startX = 0, startY = 0, origL = 0, origT = 0;
+      b.addEventListener("pointerdown", (e) => {
+        if (e.button !== undefined && e.button !== 0) return;
+        const rect = b.getBoundingClientRect();
+        dragActive = true;
+        dragMoved = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        origL = rect.left;
+        origT = rect.top;
+        b.style.cursor = "grabbing";
+        try { b.setPointerCapture(e.pointerId); } catch {}
+      });
+      b.addEventListener("pointermove", (e) => {
+        if (!dragActive) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (!dragMoved && Math.hypot(dx, dy) > 6) dragMoved = true;
+        if (dragMoved) applyPos({ left: origL + dx, top: origT + dy });
+      });
+      const finishDrag = (e) => {
+        if (!dragActive) return;
+        dragActive = false;
+        b.style.cursor = "grab";
+        try { if (e?.pointerId != null) b.releasePointerCapture(e.pointerId); } catch {}
+        if (dragMoved) {
+          const rect = b.getBoundingClientRect();
+          const saved = applyPos({ left: rect.left, top: rect.top });
+          try { localStorage.setItem(PILL_POS_KEY, JSON.stringify(saved)); } catch {}
+        }
+      };
+      b.addEventListener("pointerup", finishDrag);
+      b.addEventListener("pointercancel", finishDrag);
+      b.addEventListener("click", (e) => {
+        if (dragMoved) {
+          e.preventDefault();
+          e.stopPropagation();
+          dragMoved = false;
+          return;
+        }
+        toggle();
+      });
+      window.addEventListener("resize", () => {
+        try {
+          if (b.style.left && b.style.top && b.style.display !== "none") {
+            const p = applyPos({ left: parseFloat(b.style.left), top: parseFloat(b.style.top) });
+            localStorage.setItem(PILL_POS_KEY, JSON.stringify(p));
+          }
+        } catch {}
+      });
       document.body.appendChild(b);
       _pillEl = b;
     }
