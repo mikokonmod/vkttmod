@@ -1,0 +1,56 @@
+id: thien_dao_thanh_nhan
+name: Thiên Đạo Thánh Nhân
+version: 1.0.7
+api_version: 1
+author: Ngọc Diện Kim Sắc (玉藻の前)
+description: |
+  [v1.0.6] Nâng cấp toàn diện Ngự Linh (9 bậc Huyết Mạch cho Linh Thú, Ngự Thú, Cổ Trùng, Thi Khôi/Quỷ Hồn, Khôi Lỗi;
+  Lục–Thập Tam Giai tương đương Chuẩn Thánh; giới hạn 9 slot), hệ thống Cảnh Giới Tiên Đạo (Quỷ Tiên, Địa Tiên → Thánh Nhân),
+  3 con đường Chứng Đạo Thánh Nhân, Thánh Vị 7 vị mặc định, Hồng Mông Chi Khí, Hệ Thống Tiến Hóa Thể Chất & Huyết Mạch (Nhân/Yêu),
+  tích hợp Tự Săn Yêu Thú (tham khảo ý tưởng từ mod Hỗ Trợ Tân Thủ của Mèo Lão Tổ), Lò Rèn Cường Hóa (+10), Nới trần sự kiện, Mở rộng kinh mạch, 78 vật phẩm Tiên Đạo (tham khảo/sử dụng từ mod Vạn Kiếp Luyện Hư của Kdarknessk),
+  và Hóa Hình Ngự Linh (cố định +20% Ngự Linh / +10% Chủ Nhân, đan phương phẩm 6 đấu giá Hạ Giới), Bản đồ Tiên Giới Hồng Hoang mới hoàn toàn & Phi Thăng.
+  Tích hợp Tài Nguyên Thay Thế (24 vật phẩm Phẩm 1–8), Công Đức Kim Bảng đầy đủ nguyên liệu Luyện Bảo Đài, và tiện ích nhẹ tham khảo từ 3 mod cộng đồng:
+  Linh Điền Quản Gia (tích lũy bế quan & tự chăm Linh Điền), Vạn Bảo Các (ký gửi mua, độ ế chợ, tìm không dấu & veLuoi), Tam Giáo Tranh Thánh (Luận Đạo 3 Hiệp, tìm địa danh gần nhất & sig dirty-check).
+options:
+  - key: kinh_mach_kieu
+    label: Kinh mạch cảnh giới Tiên Đạo (từ Nhân Tiên)
+    hint: Mở rộng khung lưới +3 vòng ngoài quanh khuôn gốc (khuyên dùng) hoặc nâng phẩm vùng cũ; quản lý tập trung tại Mở Rộng Kinh Mạch.
+    type: choice
+    default: mo_rong
+    choices:
+      - value: mo_rong
+        label: Mở rộng khuôn (+3 vòng ngoài) & Nâng cấp Menu Mod
+      - value: nang_vung
+        label: Tự động nâng phẩm vùng kinh mạch cũ
+      - value: tat
+        label: Tắt
+  - key: block_high_grade_shop
+    label: Chặn Phẩm 7–8 (Thần / Nghịch Thiên) khỏi Cửa Hàng
+    hint: Ngăn không cho mua trực tiếp Pháp Khí, Công Pháp, Nguyên Liệu, Đan Dược phẩm 7–8 từ shop; phải săn Boss, Bí Cảnh hoặc Luyện Bảo Đài.
+    type: bool
+    default: true
+  - key: shop_dan_tien_dao
+    label: Bày Đan Tiên Đạo ở các tiệm lớn
+    hint: Bày đan đột phá & đan tu luyện Tiên Đạo ở Vạn Bảo, Phường thị tu sĩ, Hắc thị khi đạt Địa Tiên+.
+    type: bool
+    default: true
+  - key: htt_auto_hunt_compat
+    label: Tương thích Tự Săn (Hỗ Trợ Tân Thủ)
+    hint: Giảm tải DOM Observer và gộp nhịp đồng bộ nền khi Hỗ Trợ Tân Thủ đang Tự Săn để chạy mượt nhất.
+    type: bool
+    default: true
+  - key: enable_path_fx
+    label: Bật Hào Quang Cảnh Giới theo Hệ Tu
+    hint: Hiển thị hào quang/viền năng lượng theo hệ tu và cảnh giới cho nhân vật từ Kết Đan trở lên.
+    type: bool
+    default: true
+  - key: enable_hardcore
+    label: Bật chế độ Hardcore Mode
+    hint: Kích hoạt 3–5 Break Bar, 3–4 hành động/lượt, giới hạn 2 đan/trận, giảm 50% hồi máu và Ải 7 Thiên Chiếu độ khó cực hạn.
+    type: bool
+    default: false
+
+map:
+  base: ha_gioi
+
+script: main.js

@@ -1,0 +1,269 @@
+linh_thu:
+  - bac: 1
+    id: pham_huyet
+    ten: Phàm Huyết
+    he_so: 1.00
+    mo_ta: Huyết mạch thú rừng bình thường, chưa khai linh trí.
+  - bac: 2
+    id: linh_huyet
+    ten: Linh Huyết
+    he_so: 1.15
+    mo_ta: Đã hấp thu thiên địa linh khí, bắt đầu bước vào hàng ngũ yêu thú.
+  - bac: 3
+    id: yeu_huyet
+    ten: Yêu Huyết
+    he_so: 1.32
+    mo_ta: Huyết mạch yêu tộc thuần túy, có thể ngưng tụ yêu đan.
+  - bac: 4
+    id: vuong_huyet
+    ten: Vương Huyết
+    he_so: 1.52
+    mo_ta: Huyết mạch của bậc bá chủ một phương (Yêu Vương).
+  - bac: 5
+    id: hoang_huyet
+    ten: Hoàng Huyết
+    he_so: 1.75
+    mo_ta: Huyết mạch đế vương trong loài yêu, uy áp chấn nhiếp vạn thú.
+  - bac: 6
+    id: thanh_huyet
+    ten: Thánh Huyết
+    he_so: 2.02
+    mo_ta: Huyết mạch chạm tới ngưỡng cửa Thánh đạo, thoát thai hoán cốt.
+  - bac: 7
+    id: tien_huyet
+    ten: Tiên Huyết
+    he_so: 2.34
+    mo_ta: Huyết mạch mang tiên linh chi khí, vượt qua phàm trần.
+  - bac: 8
+    id: than_huyet
+    ten: Thần Huyết
+    he_so: 2.72
+    mo_ta: Huyết mạch Thần Thú (Thanh Long, Bạch Hổ, Chu Tước, Huyền Vũ...).
+  - bac: 9
+    id: hon_don_huyet
+    ten: Hỗn Độn Huyết
+    he_so: 3.20
+    mo_ta: Huyết mạch khởi nguyên từ thuở khai thiên lập địa, tối thượng vô song.
+
+ngu_thu:
+  - bac: 1
+    id: tap_huyet
+    ten: Tạp Huyết
+    he_so: 1.00
+    mo_ta: Huyết mạch pha tạp, yếu ớt.
+  - bac: 2
+    id: thuan_huyet
+    ten: Thuần Huyết
+    he_so: 1.16
+    mo_ta: Huyết mạch tinh thuần của bản tộc.
+  - bac: 3
+    id: di_huyet
+    ten: Dị Huyết
+    he_so: 1.35
+    mo_ta: Huyết mạch biến dị, sở hữu thiên phú đặc biệt.
+  - bac: 4
+    id: co_huyet
+    ten: Cổ Huyết
+    he_so: 1.56
+    mo_ta: Huyết mạch truyền thừa từ thời thượng cổ.
+  - bac: 5
+    id: vuong_huyet_nt
+    ten: Vương Huyết
+    he_so: 1.80
+    mo_ta: Huyết mạch hoàng thất của đại tộc yêu thú.
+  - bac: 6
+    id: chan_linh
+    ten: Chân Linh
+    he_so: 2.08
+    mo_ta: Huyết mạch Chân Linh ngang hàng Hóa Thần – Luyện Hư.
+  - bac: 7
+    id: thanh_linh
+    ten: Thánh Linh
+    he_so: 2.40
+    mo_ta: Huyết mạch Thánh Thú thượng giới.
+  - bac: 8
+    id: than_thu
+    ten: Thần Thú
+    he_so: 2.78
+    mo_ta: Huyết mạch Tứ Tượng / Thập Đại Hung Thú.
+  - bac: 9
+    id: to_long
+    ten: Tổ Long / Thủy Tổ
+    he_so: 3.30
+    mo_ta: Huyết mạch nguồn cội của vạn thú.
+
+thi_khoi:
+  - bac: 1
+    id: pham_thi_mach
+    ten: Phàm Thi Mạch
+    he_so: 1.00
+    mo_ta: Xác chết mới tụ âm khí, da thịt cứng như gỗ đá, chưa có linh trí.
+  - bac: 2
+    id: hanh_thi_mach
+    ten: Hành Thi Mạch
+    he_so: 1.15
+    mo_ta: Cương thi biết di chuyển theo bản năng, móng vuốt nhiễm thi độc nhẹ.
+  - bac: 3
+    id: bach_cuong_mach
+    ten: Bạch Cương Mạch
+    he_so: 1.32
+    mo_ta: Toàn thân mọc lông trắng, sợ ánh sáng mặt trời nhưng lực lượng vượt phàm nhân.
+  - bac: 4
+    id: hac_cuong_mach
+    ten: Hắc Cương Mạch
+    he_so: 1.52
+    mo_ta: Lông chuyển đen kịt, không còn sợ ánh nắng thông thường, đao thương khó xâm nhập.
+  - bac: 5
+    id: thiet_giap_mach
+    ten: Thiết Giáp Mạch
+    he_so: 1.75
+    mo_ta: Thân thể rèn luyện cứng như tinh thiết, thi khí ngưng tụ thành giáp hộ thân.
+  - bac: 6
+    id: bat_cot_mach
+    ten: Bạt Cốt Mạch
+    he_so: 2.02
+    mo_ta: Lột xác bỏ đi xương phàm, tái tạo cốt tủy âm hàn, tốc độ và sức mạnh bạo tăng.
+  - bac: 7
+    id: phi_thien_mach
+    ten: Phi Thiên Mạch
+    he_so: 2.34
+    mo_ta: Thoát khỏi trọng lực, có thể ngự không phi hành, hút tinh huyết từ xa (tương đương Phi Cương).
+  - bac: 8
+    id: han_bat_mach
+    ten: Hạn Bạt Mạch
+    he_so: 2.72
+    mo_ta: Huyết mạch thủy tổ cương thi thượng cổ; đi đến đâu đất đai khô cằn vạn dặm, mang hỏa độc chí âm.
+  - bac: 9
+    id: hau_khanh_mach
+    ten: Hậu Khanh Mạch
+    he_so: 3.20
+    mo_ta: Đỉnh phong thi đạo, linh hồn bất diệt, thân thể vĩnh viễn không mục nát, ngang hàng Tiên Đế.
+
+co_trung:
+  - bac: 1
+    id: pham_trung_mach
+    ten: Phàm Trùng Mạch
+    he_so: 1.00
+    mo_ta: Sâu bọ rừng núi thông thường mới nhiễm chút linh khí hoặc chướng khí.
+  - bac: 2
+    id: doc_co_mach
+    ten: Độc Cổ Mạch
+    he_so: 1.15
+    mo_ta: Đã qua luyện chế, trong người mang kịch độc, cắn xé gây thối rữa huyết nhục.
+  - bac: 3
+    id: linh_co_mach
+    ten: Linh Cổ Mạch
+    he_so: 1.32
+    mo_ta: Bắt đầu khai mở linh trí sơ khai, biết nghe lệnh chủ nhân và tự hấp thu linh khí.
+  - bac: 4
+    id: huyet_co_mach
+    ten: Huyết Cổ Mạch
+    he_so: 1.52
+    mo_ta: Lột xác bằng tinh huyết tu sĩ, giáp xác đỏ rực, có khả năng ký sinh và hút cạn tu vi.
+  - bac: 5
+    id: kim_tam_mach
+    ten: Kim Tàm Mạch
+    he_so: 1.75
+    mo_ta: Giáp xác hóa vàng óng cứng cáp, miễn nhiễm phần lớn pháp thuật ngũ hành thông thường.
+  - bac: 6
+    id: huyen_anh_mach
+    ten: Huyễn Ảnh Mạch
+    he_so: 2.02
+    mo_ta: Có khả năng ẩn nấp khí tức, phân thân hoặc tạo ảo giác tấn công trực tiếp vào thần thức.
+  - bac: 7
+    id: phe_thien_mach
+    ten: Phệ Thiên Mạch
+    he_so: 2.34
+    mo_ta: Mang bản năng thôn phệ cực mạnh, có thể gặm nhấm cả pháp bảo, trận pháp và linh mạch.
+  - bac: 8
+    id: thai_co_mach
+    ten: Thái Cổ Mạch
+    he_so: 2.72
+    mo_ta: Thức tỉnh dòng máu hung trùng thời hồng hoang (như Lục Sí Ngô Công, Phệ Kim Trùng).
+  - bac: 9
+    id: van_co_chi_to
+    ten: Vạn Cổ Chi Tổ
+    he_so: 3.20
+    mo_ta: Chí tôn của vạn loài sâu bọ, một ý niệm có thể hiệu triệu ức vạn trùng triều hủy thiên diệt địa.
+
+khoi_loi:
+  - bac: 1
+    id: pham_pham
+    ten: Phàm Phẩm
+    he_so: 1.00
+    mo_ta: Khôi lỗi chế tác từ vật liệu phàm tục, vận hành cơ bản.
+  - bac: 2
+    id: hoang_pham
+    ten: Hoàng Phẩm
+    he_so: 1.15
+    mo_ta: Khôi lỗi gia cố linh tài Hoàng phẩm, khớp nối linh hoạt.
+  - bac: 3
+    id: huyen_pham
+    ten: Huyền Phẩm
+    he_so: 1.32
+    mo_ta: Khôi lỗi khắc họa trận văn Huyền phẩm, uy lực ổn định.
+  - bac: 4
+    id: dia_pham
+    ten: Địa Phẩm
+    he_so: 1.52
+    mo_ta: Khôi lỗi đúc từ linh khoáng Địa phẩm, công thủ toàn diện.
+  - bac: 5
+    id: thien_pham
+    ten: Thiên Phẩm
+    he_so: 1.75
+    mo_ta: Khôi lỗi hợp thành từ kỳ trân Thiên phẩm, sánh ngang yêu vương.
+  - bac: 6
+    id: tien_pham
+    ten: Tiên Phẩm
+    he_so: 2.02
+    mo_ta: Khôi lỗi mang linh vận Tiên phẩm, tự động vận chuyển linh lực.
+  - bac: 7
+    id: than_pham
+    ten: Thần Phẩm
+    he_so: 2.34
+    mo_ta: Khôi lỗi đúc từ thần tài thượng giới, uy áp chấn nhiếp.
+  - bac: 8
+    id: nghich_thien
+    ten: Nghịch Thiên
+    he_so: 2.72
+    mo_ta: Khôi lỗi nghịch thiên cải mệnh, vượt qua giới hạn luyện khí thông thường.
+  - bac: 9
+    id: bat_diet
+    ten: Bất Diệt
+    he_so: 3.20
+    mo_ta: Khôi lỗi đỉnh phong vĩnh hằng bất hoại, thần hồn trận tâm bất diệt.
+
+tien_do_huyet_mach:
+  1: 100
+  2: 250
+  3: 600
+  4: 1400
+  5: 3200
+  6: 7500
+  7: 18000
+  8: 45000
+
+tien_do_yeu_dan:
+  1: 100
+  2: 220
+  3: 480
+  4: 1050
+  5: 2200
+  6: 4500
+  7: 9500
+  8: 20000
+  9: 42000
+  10: 80000
+  11: 150000
+  12: 280000
+  13: 500000
+
+tu_vi_sau_ngu_giai:
+  6: 8500
+  7: 18000
+  8: 38000
+  9: 80000
+  10: 170000
+  11: 360000
+  12: 780000
+  13: 1700000
