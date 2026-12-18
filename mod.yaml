@@ -1,10 +1,10 @@
 id: thien_dao_thanh_nhan
 name: Thiên Đạo Thánh Nhân
-version: 1.1.0
+version: 1.2.0
 api_version: 1
 author: Ngọc Diện Kim Sắc (玉藻の前)
 description: |
-  [v1.1.0] Nâng cấp toàn diện Ngự Linh (9 bậc Huyết Mạch cho Linh Thú, Ngự Thú, Cổ Trùng, Thi Khôi/Quỷ Hồn, Khôi Lỗi;
+  [v1.2.0] Nâng cấp toàn diện Ngự Linh (9 bậc Huyết Mạch cho Linh Thú, Ngự Thú, Cổ Trùng, Thi Khôi/Quỷ Hồn, Khôi Lỗi;
   Lục–Thập Tam Giai tương đương Chuẩn Thánh; giới hạn 9 slot), hệ thống Cảnh Giới Tiên Đạo (Quỷ Tiên, Địa Tiên → Thánh Nhân),
   3 con đường Chứng Đạo Thánh Nhân, Thánh Vị 7 vị mặc định, Hồng Mông Chi Khí, Hệ Thống Tiến Hóa Thể Chất & Huyết Mạch (Nhân/Yêu),
   tích hợp Tự Săn Yêu Thú (tham khảo ý tưởng từ mod Hỗ Trợ Tân Thủ của Mèo Lão Tổ), Lò Rèn Cường Hóa (+10), Nới trần sự kiện, Mở rộng kinh mạch, 78 vật phẩm Tiên Đạo (tham khảo/sử dụng từ mod Vạn Kiếp Luyện Hư của Kdarknessk),
