@@ -1180,7 +1180,7 @@ export function mountChangelogDom(container) {
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.0.7");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.0.8");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1206,7 +1206,7 @@ export function mountChangelogDom(container) {
           }
           return 0;
         };
-        res = { currentVersion: "1.0.7", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.0.7") > 0), canInGame: false, changedFiles: [] };
+        res = { currentVersion: "1.0.8", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.0.8") > 0), canInGame: false, changedFiles: [] };
       }
 
       if (res.hasUpdate) {
@@ -1268,7 +1268,7 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
-      ver: "v1.0.6 (Mới nhất)",
+      ver: "v1.0.6",
       date: "Cân bằng 3x & Nền Hạ Giới 7 bậc",
       getSections: () => [
         {
@@ -1282,7 +1282,7 @@ export function mountChangelogDom(container) {
       ],
     },
     {
-      ver: "v1.0.5 (Mới nhất)",
+      ver: "v1.0.5",
       date: "Sửa lỗi thể chất, VNU P8 & Cân bằng 80–300%",
       getSections: () => [
         {
@@ -1298,7 +1298,7 @@ export function mountChangelogDom(container) {
       ],
     },
     {
-      ver: "v1.0.4 (Mới nhất)",
+      ver: "v1.0.4",
       date: "Tối ưu hiệu năng",
       getSections: () => [
         {
@@ -1312,7 +1312,7 @@ export function mountChangelogDom(container) {
       ],
     },
     {
-      ver: "v1.0.3 (Mới nhất)",
+      ver: "v1.0.3",
       date: "Lưới Icon UI",
       getSections: () => [
         {
@@ -1326,7 +1326,7 @@ export function mountChangelogDom(container) {
       ],
     },
     {
-      ver: "v1.0.2 (Mới nhất)",
+      ver: "v1.0.2",
       date: "Tương thích 0.3.3",
       getSections: () => [
         {

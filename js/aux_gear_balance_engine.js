@@ -820,8 +820,8 @@ export function registerAuxGearBalance(modApi, tuTien) {
       const mode = getBalanceMode(run);
       const realm = Number(run?.nhanVat?.canhGioi || 0);
       const modPower = calcPlayerModPower(run);
-      // Hợp nhất 3 chế độ thành 1 mức cố định 80% -> 300%
-      const scale = Math.min(2.0, Math.max(0.50, 0.50 + realm * 0.09 + Math.min(0.80, modPower * 0.005)));
+      // Hợp nhất 3 chế độ thành 1 mức cố định tối đa x2.5
+      let scale = Math.min(1.5, Math.max(0.30, 0.30 + realm * 0.075 + Math.min(0.60, modPower * 0.004)));
 
       const isNtFight = BOSS_NAME_RE.test(String(ctx?.target?.ten || '')) || BOSS_NAME_RE.test(String(ctx?.attacker?.ten || ''));
       if (isNtFight) scale = Math.max(scale, 0.45) + 0.25;
