@@ -4,7 +4,7 @@
 // -> sao lưu bản cũ vào `tdtn-cap-nhat` -> ghi đè vào `tu-tien-mods` -> báo Service Worker `mod-changed`.
 
 const MOD_ID = "thien_dao_thanh_nhan";
-const CURRENT_VERSION = "1.2.0";
+const CURRENT_VERSION = "1.2.1";
 const UPDATE_JSON_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/update.json";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/";
 const PUBLIC_KEY_SPKI_B64 = "MCowBQYDK2VwAyEATDrPP+fZsvZwvfLr+5PKSbJZHZjm8dPOtgBGpsonQH0=";
@@ -161,9 +161,15 @@ export async function checkForUpdate() {
   if (!remVer) throw new Error("File update.json không hợp lệ.");
 
   const hasUpdate = verToNum(remVer) > verToNum(CURRENT_VERSION);
+  const manualOnly = Boolean(
+    remote.manualOnly === true ||
+    !remote.files ||
+    typeof remote.files !== "object" ||
+    Object.keys(remote.files).length === 0
+  );
   let canInGame = false;
   let changedFiles = [];
-  if (hasUpdate && remote.files && typeof remote.files === "object") {
+  if (hasUpdate && !manualOnly) {
     try {
       const rec = await readModRecord();
       changedFiles = await findChangedFiles(remote.files, rec.files || {});
@@ -177,6 +183,7 @@ export async function checkForUpdate() {
     remote,
     hasUpdate,
     canInGame,
+    manualOnly,
     changedFiles,
   };
 }
@@ -312,10 +319,10 @@ export function initAutoUpdateGuard() {
           if (typeof navigator !== "undefined" && navigator.onLine === false) return;
           const info = await checkForUpdate();
           try { sessionStorage.setItem(SESSION_KEY, "1"); } catch {}
-          if (!info?.hasUpdate || !info?.canInGame || !info?.remote) return;
+          if (!info?.hasUpdate || !info?.remote) return;
 
           const TOAST_ID = "tdtn-autoupd-toast";
-          const showToast = (text, readyVer = null) => {
+          const showToast = (text, readyVer = null, linkUrl = null, linkLabel = null) => {
             try {
               let box = document.getElementById(TOAST_ID);
               if (!box) {
@@ -346,6 +353,15 @@ export function initAutoUpdateGuard() {
               const span = document.createElement("span");
               span.textContent = text;
               box.appendChild(span);
+              if (linkUrl) {
+                const a = document.createElement("a");
+                a.href = linkUrl;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                a.textContent = linkLabel || "Tải file .zip";
+                a.style.cssText = "padding:3px 10px;border-radius:6px;border:1px solid #f59e0b;background:#78350f;color:#fef3c7;font-weight:700;text-decoration:none;font-size:12px";
+                box.appendChild(a);
+              }
               if (readyVer) {
                 const btn = document.createElement("button");
                 btn.type = "button";
@@ -362,6 +378,13 @@ export function initAutoUpdateGuard() {
               box.appendChild(closeBtn);
             } catch {}
           };
+
+          if (info.manualOnly || !info.canInGame) {
+            const dlUrl = String(info.remote.downloadUrl || info.remote.zipUrl || "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip");
+            const note = String(info.remote.notes || "Vui lòng tự tải xuống bản .zip mới hoặc cài lại từ link GitHub của mod.");
+            showToast(`⬆ Có bản mới Thiên Đạo Thánh Nhân v${info.remote.version}! ${note}`, null, dlUrl, "Tải bản .zip");
+            return;
+          }
 
           showToast(`🔄 Đang tự tải cập nhật Thiên Đạo Thánh Nhân v${info.remote.version}...`);
           const res = await downloadAndInstallUpdate(info.remote, (msg) => {

@@ -109,57 +109,14 @@ function fmtDvBonus(rDef, lv) {
   return rDef.stat === "liem_tuc" ? `+${v} ${rDef.desc}` : `+${Math.round(v * 100)}% ${rDef.desc}`;
 }
 
-export function mountNtSeasonDom(container, tuTien, rerender) {
-  const run = getRun(tuTien);
-  if (!run || !run.nhanVat) { container.append(el("div", null, "Chưa vào kiếp.")); return; }
-  const nv = run.nhanVat;
-  const md = getMd(run);
-  const realm = Number(nv.canhGioi || 0);
-  const year = Number(nv.nam || run.nam || 0);
-  const st = ensureNtInvasionState(md, year, realm, run, tuTien?.content);
-  const boss = getSeasonBossForRealm(realm);
-  const mult = getNtInvasionBuffMult(st);
-
-  const head = makeCard(st.active ? "#8b2626" : "#4e5d6c");
-  head.append(
-    el("strong", null, `⛩ Ngoại Thần Xâm Lược Theo Mùa · Mùa ${st.season}`),
-    el("div", null, "Bắt đầu từ Hóa Thần (chu kỳ 500 năm/mùa). Boss xuất hiện ngẫu nhiên trên bản đồ."),
-    el("div", null, `Trạng thái: ${st.active ? `Đang Xâm Lược tại [${st.locName || "Chưa rõ"}]` : "Yên Bình"} · Ô nhiễm: ${st.pollution}% · Cường hóa: ×${mult.toFixed(2)} · Đã dẹp: ${st.clearedCount} mùa`)
+export function mountNtSeasonDom(container) {
+  const card = makeCard("#4e5d6c");
+  card.append(
+    el("strong", null, "Ngoại Thần Xâm Lược Mùa (Tạm lưu trữ)"),
+    el("div", "nl-muted", "Tính năng này đã được tạm vô hiệu hóa và đưa vào archive_future/nt_season_invasion để thiết kế lại ở bản cập nhật sau.")
   );
-  if (st.lastLog) {
-    const lg = el("div", null, st.lastLog);
-    lg.style.cssText = "margin-top:5px;padding:4px 8px;border-radius:5px;background:rgba(139,38,38,.09);color:#4e1818;";
-    head.append(lg);
-  }
-  container.append(head);
-
-  const bc = makeCard("#8b2626");
-  bc.append(
-    el("strong", null, `Mục tiêu [${boss.tierName}]: ${boss.name}`),
-    el("div", null, `${boss.title} · Vị trí: ${st.active ? (st.locName || "Chưa rõ") : "Chưa xuất hiện"} · Thưởng: ${boss.rewardCd.toLocaleString()} CĐ`)
-  );
-  const row = el("div");
-  row.style.cssText = "display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;";
-  row.append(
-    mkBtn("📍 Tới Vị Trí", () => callAct(tuTien, "ee_nt_season_fight", { op: "goto" }, rerender), "primary", !st.active),
-    mkBtn("Mở Khe Nứt Ngay", () => callAct(tuTien, "ee_nt_season_fight", { op: "summon" }, rerender), "ghost", realm < 5)
-  );
-  bc.append(row);
-  container.append(bc);
-
-  const list = makeCard();
-  list.append(el("strong", null, "Bảng Ngoại Thần theo Cảnh Giới"));
-  for (const b of NT_SEASON_BOSSES) {
-    const r = el("div");
-    r.style.cssText = "display:flex;justify-content:space-between;font-size:11.5px;padding:3px 0;border-bottom:1px dashed rgba(92,59,30,.15);";
-    r.append(el("span", null, `[${b.tierName}] ${b.name}`), el("span", null, `${b.rewardCd.toLocaleString()} CĐ`));
-    list.append(r);
-  }
-  container.append(list);
+  container.append(card);
 }
-
-// ---------- 2. Nâng Cấp Bản Mệnh Pháp Bảo (Hình Thái + Dung Hợp Pháp Khí + Slot + Cộng Hưởng) ----------
-let _ntFuseId = "";
 
 export function mountNatalUpgradeDom(container, tuTien, rerender) {
   const run = getRun(tuTien);
@@ -1003,7 +960,7 @@ export function mountHoaHinhNativeDom(container, tuTien, rerender) {
       row.style.margin = "6px 0 0";
       const label = curTier > 0 ? `${HOA_HINH_TIERS[curTier - 1].name} (Bậc ${curTier}/3)` : "Chưa Hóa Hình";
       row.append(
-        el("strong", null, `${p.ten || p.name || p.id} · CG ${realm} · ${label}`),
+        el("strong", null, `${(() => { try { if (p.name && !String(p.name).startsWith("enemy.")) return String(p.name); if (p.ten && !String(p.ten).startsWith("enemy.")) return String(p.ten); const fn = tuTien?.core?.["familiar/familiar"]?.familiarName; if (typeof fn === "function" && tuTien?.content) { const n = fn(tuTien.content, p); if (n && !String(n).startsWith("enemy.")) return String(n); } const en = tuTien?.content?.enemies?.get?.(p.template); if (en?.ten) return String(en.ten); } catch {} return String(p.template || p.id || "Vô Danh").replace(/^enemy\./, "").replace(/_/g, " "); })()} · CG ${realm} · ${label}`),
         el("div", "nl-muted", curTier > 0 ? `Bonus: +${HOA_HINH_TIERS[curTier - 1].famBonus}% Ngự Linh / +${HOA_HINH_TIERS[curTier - 1].ownerBonus}% Chủ Nhân · Cờ gốc: transformed = true` : "Dùng 1 Hóa Hình Đan để hóa hình ngay.")
       );
       if (curTier < 3) {
@@ -1175,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.0"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.1"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.0");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.1");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1206,18 +1163,19 @@ export function mountChangelogDom(container) {
           }
           return 0;
         };
-        res = { currentVersion: "1.1.0", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.1.0") > 0), canInGame: false, changedFiles: [] };
+        res = { currentVersion: "1.2.1", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.2.1") > 0), canInGame: false, manualOnly: true, changedFiles: [] };
       }
 
       if (res.hasUpdate) {
         const data = res.remote;
         const remVer = String(data?.version || "").trim();
+        const isManual = Boolean(res.manualOnly || data?.manualOnly === true || !data?.files || typeof data.files !== "object" || Object.keys(data.files).length === 0);
         updStatus.innerHTML = "";
         const msg = el("span", null, `⬆ Có bản mới v${remVer}! `);
         msg.style.fontWeight = "700";
         msg.style.color = "#8b1e16";
         updStatus.appendChild(msg);
-        if (res.canInGame && updater?.downloadAndInstallUpdate) {
+        if (res.canInGame && !isManual && updater?.downloadAndInstallUpdate) {
           const installBtn = document.createElement("button");
           installBtn.type = "button";
           installBtn.className = "nl-btn primary";
@@ -1239,13 +1197,15 @@ export function mountChangelogDom(container) {
             }
           };
           updStatus.appendChild(installBtn);
+        } else if (isManual) {
+          updStatus.appendChild(el("span", null, "Bản cập nhật lớn — vui lòng tự tải xuống bản .zip mới hoặc cài lại từ link GitHub của mod. "));
         }
-        const dlUrl = String(data?.downloadUrl || "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip");
+        const dlUrl = String(data?.downloadUrl || data?.zipUrl || "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip");
         const link = document.createElement("a");
         link.href = dlUrl;
         link.target = "_blank";
-        link.rel = "noopener";
-        link.textContent = res.canInGame ? " (hoặc tải zip)" : "Tải thien_dao_thanh_nhan.zip";
+        link.rel = "noopener noreferrer";
+        link.textContent = (res.canInGame && !isManual) ? " (hoặc tải zip)" : "Tải thien_dao_thanh_nhan.zip";
         link.style.cssText = "color:#8b1e16;text-decoration:underline;font-weight:700;margin-left:4px;";
         updStatus.appendChild(link);
         if (data?.notes) {
@@ -1268,7 +1228,39 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
-      ver: "v1.2.0 (Mới nhất)",
+      ver: "v1.2.1 (Mới nhất · Bản chính thức)",
+      date: "Thẻ thông tin gốc trong Wiki, Thể Chất & Ngoại Thần, tối ưu giao diện, chặn Tốc chiến Tinh Anh/Boss, công tắc đo hiệu năng & bản ký Ed25519",
+      getSections: () => [
+        {
+          title: "Sửa lỗi & cải tiến (v1.2.1)",
+          items: [
+            "Luyện Bảo Đài: bổ sung đầy đủ công thức chế tạo cho toàn bộ vật phẩm Tiên Giới mới phiên bản 1.2.",
+            "Shop Công Đức: thêm nguyên liệu Luyện Bảo Đài (trừ vật phẩm Tiên Giới; riêng đan dược Tiên Giới được thêm với giá Công Đức cao hơn).",
+            "Shop Công Đức: xóa dịch vụ Thiên Đạo Hộ Trì; các dịch vụ tăng thuộc tính (Căn cốt, Thần thức, Thân pháp, Đạo tâm, Ngộ tính, Khí vận, Liễm tức) tăng +25% giá lũy kế sau mỗi lần mua.",
+            "Shop Công Đức: thêm mục +1 Liễm tức (2.000 Công Đức, tăng vào chỉ số bị động Liễm tức thực tế).",
+            "Shop Công Đức: bổ sung bộ lọc sâu theo Nguồn (Tất cả / Item gốc / Item mod) và Phẩm (P5–P8 / Dịch vụ).",
+            "Bảo Khố Tông Môn & Tàng Kinh Các: xóa toàn bộ vật phẩm chế tạo từ Luyện Bảo Đài (bao gồm Ngoại Thần).",
+            "Bảo Khố Tông Môn: thêm toàn bộ đan dược phẩm 5–8 (1.000 / 2.500 / 5.000 / 20.000 CH) và tài nguyên Luyện Bảo Đài của mod phẩm 6–8 (1.000 / 2.500 / 5.000 CH).",
+            "Bảo Khố & Tàng Kinh Các: thêm toàn bộ Pháp Khí và Công Pháp phẩm 6–7 (5.000 / 20.000 CH).",
+            "Cống hiến tông môn: đặt giới hạn nộp tối đa 10.000/năm cho mọi chức vụ.",
+            "Tông môn tự tạo: sửa lỗi Lão tổ đổi đồ bằng Linh thạch / lấy kho miễn phí — bắt buộc dùng cống hiến và lượt lấy kho miễn phí luôn là 0.",
+            "Sửa lỗi event dấu ? biến mất/đổi sự kiện khi rời tầm nhìn trên bản đồ mod (sửa default tham số r=false và thêm cờ bien_co vào cache key của eligible trong main.js).",
+            "Sửa 9 đan dược Section 6 (js/tien_gioi_items.js + main.js): ghi trực tiếp thuộc tính thật (dot_pha, chi_so, tu_luyen, tho_nguyen, nam_tu_vi, dao_co) thay vì chỉ sửa mo_ta, đồng thời nối buff đột phá, Hoàn Mỹ (gradeFromRoll) và tốc độ tu luyện khi bế quan (tuBeQuan).",
+            "Nâng cấp Auto chiến đấu: nhận diện cả chiêu hộ thuẫn qua shieldTurns/effects, thêm kiểm tra ta.shield, ưu tiên cast hộ thuẫn ngay cả khi đầy HP, và sửa vòng lặp retry cài hook nếu module combat load trễ.",
+            "Sửa lỗi Hóa Hình hiển thị mã Ngự Linh thay vì tên thật trong mountHoaHinhNativeDom (js/endgame_expansion_ui.js).",
+            "Thêm nút Thu gọn / Mở rộng và hiển thị trực tiếp ảnh icon vật phẩm (kèm viền màu phẩm cấp & fallback emoji) cho cả Túi đồ và Kho trong menu Kho (js/ui_panel.js).",
+            "Cải tiến giao diện & QoL: tối ưu căn hàng Tách Thay Thế & Tự Tách Thay Thế, sửa lưới icon Tự Săn Yêu Thú, Hóa Hình và Trả Ơn; chuyển ô Ngự Linh sang nền trắng/kem dễ nhìn; thêm nút thu gọn cho Tế Pháp Khí và tăng phần thưởng lên 1.000 Công Đức / món bậc 7+.",
+            "Wiki Mod & Đồ Giám: bổ sung nút thu gọn cho các mục thông tin, xóa mục Đồ giám vạn vật dư thừa, và làm lại Bách Khoa Thể Chất theo đúng danh sách bậc 1 + các bậc sau kèm chỉ số buff chi tiết (bao gồm đủ 5 giai đoạn buff/debuff của Ngoại Thần).",
+            "Tích hợp thẻ xem vật phẩm gốc của game (ui.kit.itemCard) khi ấn vào item trong Bách Khoa Vật Phẩm (Wiki Mod) và mục Vật phẩm, hiển thị nổi trực tiếp trên menu không cần đóng.",
+            "Sửa lỗi & nâng cấp chặn Tốc chiến: chặn an toàn cả Tinh Anh lẫn Boss qua tinhTocChien và tocChienTran (loại bỏ ghi đè autoCombat.tocChien gây sập HUD khi đọc .thang).",
+            "Thêm công tắc BẬT/TẮT đo hiệu năng ngay trong thẻ ⚡ Kiểm tra Lag & Hiệu năng Mod (Cài Đặt → Lỗi & Kiểm tra Lag), lưu trạng thái qua localStorage để giảm lag khi không cần đo.",
+            "Phát hành bản ký Ed25519 v1.2.1: do số lượng tệp tăng từ ~1.300 lên ~1.500 file, bản 1.2.1 chỉ gửi thông báo yêu cầu người chơi tự tải bản .zip mới hoặc cài lại từ link GitHub khi vào game hoặc ấn Kiểm tra cập nhật.",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.0",
       date: "Big Update Tiên Giới: 8 Yêu Tộc (72 loài), 120 vật phẩm mới, sửa 9 đan dược & bế quan",
       getSections: () => [
         {

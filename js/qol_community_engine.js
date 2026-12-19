@@ -128,6 +128,9 @@ export function ensureQolStore(root) {
   if (!Array.isArray(q.kyGuiOrders)) q.kyGuiOrders = [];
   if (typeof q.autoFarm !== "boolean") q.autoFarm = false;
   if (typeof q.useSubInCraft !== "boolean") q.useSubInCraft = true;
+  if (typeof q.autoSplit !== "boolean") q.autoSplit = false;
+  if (!Array.isArray(q.autoSplitCats)) q.autoSplitCats = [];
+  if (!Array.isArray(q.autoSplitPhams)) q.autoSplitPhams = [1, 2, 3, 4];
   if (typeof q.farmFamId !== "string") q.farmFamId = "";
   if (typeof q.lastBatchNam !== "number" || !Number.isFinite(q.lastBatchNam)) q.lastBatchNam = 0;
   if (typeof q.lastLuanDaoNam !== "number" || !Number.isFinite(q.lastLuanDaoNam)) q.lastLuanDaoNam = -999;
@@ -562,6 +565,103 @@ export function registerQolActions(modApi, api, deps) {
     else q.tachExclude[arg.itemId] = true;
     return "khong_tick";
   });
+
+  let _inAutoSplit = false;
+  const _runAutoSplit = (env, forceManual = false) => {
+    if (_inAutoSplit) return 0;
+    const run = env?.run;
+    if (!run || run.ketThuc || !run.nhanVat?.tuiDo) return 0;
+    const root = ensureRootStore(run);
+    const q = ensureQolStore(root);
+    if (!forceManual && !q.autoSplit) return 0;
+    const itemsMap = api.content?.items;
+    if (!itemsMap) return 0;
+    const cats = Array.isArray(q.autoSplitCats) && q.autoSplitCats.length ? new Set(q.autoSplitCats) : null;
+    const phams = Array.isArray(q.autoSplitPhams) && q.autoSplitPhams.length ? new Set(q.autoSplitPhams.map(Number)) : new Set([1, 2, 3, 4]);
+    const lockedSet = new Set(Array.isArray(run.nhanVat.lockedItems) ? run.nhanVat.lockedItems : []);
+    const entries = Object.entries(run.nhanVat.tuiDo);
+    let totalSplit = 0;
+    _inAutoSplit = true;
+    try {
+      for (const [id, rawCnt] of entries) {
+        if (isSubItemId(id) || q.tachExclude[id] || lockedSet.has(id)) continue;
+        const cnt = Math.floor(Number(rawCnt) || 0);
+        if (cnt < 2) continue;
+        const def = itemsMap.get(id);
+        if (!def) continue;
+        const loai = String(def.loai || "");
+        if (!SUB_CAT_META[loai]) continue;
+        if (cats && !cats.has(loai)) continue;
+        const p = Math.max(1, Math.min(8, Math.floor(Number(def.pham_cap) || 1)));
+        if (p >= 7) continue;
+        if (p === 6 && (globalThis.__tdCraftableIds?.has?.(id) || def.xuat_xu === "che_tao" || String(id).includes("_hoan_chinh"))) continue;
+        if (!phams.has(p)) continue;
+        const subId = getSubItemId(loai, p);
+        if (!subId || !itemsMap.has(subId)) continue;
+        const pairs = Math.floor(cnt / 2);
+        if (pairs <= 0) continue;
+        consumeWithSub(env, api.content, id, pairs * 2, tuiDoCore);
+        addItem(env, subId, pairs);
+        totalSplit += pairs;
+      }
+    } catch {} finally {
+      _inAutoSplit = false;
+    }
+    return totalSplit;
+  };
+
+  modApi.addAction("toggle_auto_split", (env, arg) => {
+    const run = env?.run;
+    if (!run || run.ketThuc) return "khong_tick";
+    const root = ensureRootStore(run);
+    const q = ensureQolStore(root);
+    const mode = arg?.mode || "toggle";
+    if (mode === "toggle") {
+      q.autoSplit = typeof arg?.value === "boolean" ? arg.value : !q.autoSplit;
+      if (q.autoSplit) {
+        const n = _runAutoSplit(env, true);
+        api?.ui?.toast?.(n > 0 ? `⚙️ Đã BẬT Tự Tách Thay Thế & quét tạo +${n} vật phẩm thay thế.` : "⚙️ Đã BẬT Tự Tách Thay Thế (sẽ tự tách khi nhận đồ mới khớp bộ lọc).");
+      } else {
+        api?.ui?.toast?.("Đã TẮT Tự Tách Thay Thế.");
+      }
+    } else if (mode === "cat" && arg?.cat) {
+      const set = new Set(Array.isArray(q.autoSplitCats) ? q.autoSplitCats : []);
+      if (set.has(arg.cat)) set.delete(arg.cat); else set.add(arg.cat);
+      q.autoSplitCats = [...set];
+    } else if (mode === "pham" && arg?.pham) {
+      const ph = Number(arg.pham);
+      const set = new Set(Array.isArray(q.autoSplitPhams) ? q.autoSplitPhams.map(Number) : [1, 2, 3, 4]);
+      if (set.has(ph)) set.delete(ph); else set.add(ph);
+      q.autoSplitPhams = [...set].sort((a, b) => a - b);
+    }
+    return "khong_tick";
+  });
+
+  modApi.addAction("scan_auto_split", (env) => {
+    const run = env?.run;
+    if (!run || run.ketThuc) return "khong_tick";
+    const n = _runAutoSplit(env, true);
+    api?.ui?.toast?.(n > 0 ? `⚗️ Quét hoàn tất: đã tự tách tạo +${n} vật phẩm thay thế!` : "Quét xong: không có vật phẩm khớp bộ lọc (≥2, chưa loại trừ).");
+    return "khong_tick";
+  });
+
+  try {
+    modApi.patch("core/character/tui_do", "nhanVaoTui", (orig) => {
+      return function patchedNhanVaoTui(env, ...rest) {
+        const res = orig.call(this, env, ...rest);
+        try {
+          if (!_inAutoSplit && env?.run && !env.run.ketThuc) {
+            const root = ensureRootStore(env.run);
+            if (root?.qol?.autoSplit) {
+              _runAutoSplit(env, false);
+            }
+          }
+        } catch {}
+        return res;
+      };
+    });
+  } catch {}
+
 
   modApi.addAction("toggle_auto_farm", (env, arg) => {
     const run = env?.run;

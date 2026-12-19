@@ -1,10 +1,11 @@
+import { buildBeastDrops, patchAllBeastsDrops } from "./tien_gioi_drops.js";
 // endgame_expansion_engine.js
 // Hệ thống mở rộng gameplay active cho mod Thiên Đạo Thánh Nhân:
 // 1. Ngoại Thần Xâm Lược Theo Mùa (500 năm/mùa từ Hóa Thần, vị trí ngẫu nhiên trên map)
 // 2. Nâng Cấp Bản Mệnh Pháp Bảo (Mở từ Hóa Thần: Hình Thái Phá Quân/Trấn Thủ/Dưỡng Đạo + Dung Hợp Pháp Khí + Mở rộng Slot/Cộng hưởng)
 // 3. Nâng Cấp Dị Hỏa (Buff mọi Dị Hỏa gốc/mod + Dung Hợp Dị Hỏa + Dưỡng Linh 6 Hiệu Ứng Nguyên Tố: Thiêu Hồn, Tịnh Hỏa, Bất Diệt Diễm, Băng Hỏa, Lôi Hỏa, Độc Hỏa)
 // 4. Khắc & Nâng Cấp Đạo Văn (B=1/A=2/EX=3, không trùng loại, nâng 1→9 bằng nguyên liệu Nghịch Thiên hiếm)
-// 5. Chặn Tốc chiến ở trận Boss (hash 0.3.3: 42d027f7, 7943e0fc)
+// 5. Chặn Tốc chiến ở trận Tinh Anh & Boss (hash 0.3.4: 42d027f7, fbf32cad)
 // 6. Hook itemTooltip hiển thị đầy đủ thuộc tính mod + sửa hiển thị Phẩm 8 ("Nghịch Thiên")
 // 7. DOM Observer nhẹ inject trực tiếp thông tin & nút thao tác vào modal gốc "Dị hỏa" và "Bản mệnh"
 
@@ -39,16 +40,22 @@ export function isBossEnemyId(id) {
     s.includes("_nt_") || s.includes("_sst_") || s.includes("_v2_boss_")
   );
 }
+function isBlockedQuickTier(muc) {
+  const m = String(muc || "").toLowerCase();
+  return m === "boss" || m === "tinh_anh" || m === "dau_dan" || m === "elite";
+}
 export function isBossEncounterObj(enemyObj) {
   if (!enemyObj) return false;
   if (isBossEnemyId(enemyObj.id || enemyObj.enemyId || enemyObj.khuon)) return true;
-  if (enemyObj.loai === "boss" || enemyObj.isBoss) return true;
-  if (Array.isArray(enemyObj.tag) && enemyObj.tag.some((t) => String(t).includes("boss"))) return true;
-  if (Array.isArray(enemyObj.tags) && enemyObj.tags.some((t) => String(t).includes("boss"))) return true;
+  if (isBlockedQuickTier(enemyObj.muc) || isBlockedQuickTier(enemyObj.loai) || isBlockedQuickTier(enemyObj.cap)) return true;
+  if (enemyObj.isBoss || enemyObj.isElite || enemyObj.tinhAnh) return true;
+  if (Array.isArray(enemyObj.tag) && enemyObj.tag.some((t) => { const s = String(t).toLowerCase(); return s.includes("boss") || s.includes("tinh_anh") || s.includes("dau_dan") || s.includes("elite"); })) return true;
+  if (Array.isArray(enemyObj.tags) && enemyObj.tags.some((t) => { const s = String(t).toLowerCase(); return s.includes("boss") || s.includes("tinh_anh") || s.includes("dau_dan") || s.includes("elite"); })) return true;
   return false;
 }
 export function isBossCombatReq(req) {
   if (!req) return false;
+  if (isBlockedQuickTier(req.muc) || isBlockedQuickTier(req.loai) || isBlockedQuickTier(req.cap)) return true;
   const list = req.dich || req.enemies || req.doiThu || [];
   if (Array.isArray(list)) {
     for (const d of list) {
@@ -56,7 +63,11 @@ export function isBossCombatReq(req) {
       if (isBossEncounterObj(d)) return true;
     }
   }
-  if (req.enemy && isBossEnemyId(typeof req.enemy === "string" ? req.enemy : req.enemy?.id)) return true;
+  if (req.enemy) {
+    if (typeof req.enemy === "string" && isBossEnemyId(req.enemy)) return true;
+    if (typeof req.enemy === "object" && isBossEncounterObj(req.enemy)) return true;
+  }
+  if (req.enemyId && isBossEnemyId(req.enemyId)) return true;
   if (req.tower && req.gate) return true;
   return false;
 }
@@ -127,6 +138,7 @@ export function ensureNtInvasionState(modData, year = 0, realm = 0, run = null, 
     modData.ntInvasion = { active: false, season: 0, lastSeasonYear: 0, pollution: 0, clearedCount: 0, currentBossId: null, bossIdx: 0, locId: "", locName: "", lastLog: "" };
   }
   const st = modData.ntInvasion;
+  st.active = false; /* [ARCHIVED] NT Season disabled */
   if (!Number.isFinite(st.pollution)) st.pollution = 0;
   if (!Number.isFinite(st.season)) st.season = 0;
   if (!Number.isFinite(st.lastSeasonYear)) st.lastSeasonYear = 0;
@@ -296,25 +308,15 @@ export function patchBlockQuickClearBosses(modApi, tuTien) {
         try {
           if (isBossEncounterObj(dich)) return null;
           const run = tuTien.game?.state?.run || tuTien.state?.()?.run;
-          if (run?.tran && isBossCombatReq(run.tran.req || run.tran)) return null;
+          if (run?.tran && (isBossCombatReq(run.tran) || isBossCombatReq(run.tran.req))) return null;
         } catch {}
         return orig.call(this, ta, dich, ...rest);
       };
     }, { expect: "42d027f7" });
   } catch {}
   try {
-    modApi.patch("core/combat/autoCombat", "tocChien", (orig) => {
-      return function patchedTocChien(env, req, ...rest) {
-        try {
-          if (isBossCombatReq(req)) throw new Error("Không thể dùng Tốc chiến để bỏ qua trận Boss!");
-          const tran = env?.run?.tran;
-          if (tran && isBossCombatReq(tran.req || tran)) throw new Error("Không thể dùng Tốc chiến để bỏ qua trận Boss!");
-        } catch (e) {
-          if (String(e?.message || "").includes("Không thể dùng Tốc chiến")) throw e;
-        }
-        return orig.call(this, env, req, ...rest);
-      };
-    }, { expect: "7943e0fc" });
+    // NOTE: Do NOT return null or throw from autoCombat.tocChien — game HUD (NKe) reads result.thang synchronously!
+    // Quick-clear blocking for Tinh Anh & Boss is handled safely in tinhTocChien (returns null) and game.tocChienTran (button handler).
   } catch {}
 }
 
@@ -737,7 +739,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
   try {
     const ntsEnemies = NT_SEASON_BOSSES.map((b) => ({
       id: b.enemyId, ten: b.name, loai: "ngoai_than", muc: "boss", tag: ["boss", "noi_bo", "ngoai_than"], dia_hinh: [],
-      canh_gioi: Math.min(12, b.realmVal), he: ["am"],
+      canh_gioi: Math.min(12, b.realmVal), tieu_canh_gioi: 0, ai: "tinh_toan", he: ["am"],
       chi_so: { khi_huyet_max: b.baseHp, phap_luc: b.baseAtk, ho_the: b.baseDef, toc_do: 120 + b.idx * 25 },
       mo_ta: b.title,
     }));
@@ -750,10 +752,8 @@ export function registerEndgameExpansion(modApi, tuTien) {
         { text: "Tạm lui chỉnh đốn", effects: [] },
       ],
     }));
-    modApi.addContent({
-      "/content/enemies/nt_season_bosses.yaml": ntsEnemies,
-      "/content/encounters/nt_season_events.yaml": ntsEvents,
-    });
+    // [ARCHIVED -> archive_future/nt_season_invasion/] Ngoại Thần Xâm Lược Mùa tạm tắt để làm lại sau.
+    void ntsEnemies; void ntsEvents;
   } catch {}
 
   const getMd = (run) => {
@@ -852,10 +852,17 @@ export function registerEndgameExpansion(modApi, tuTien) {
               hinh: b.hinh || b.anh || b.id,
               _tdClonedFrom: b.id,
             };
+            try {
+              if (_content?.items) clone.roi = buildBeastDrops(clone, _content.items);
+            } catch {}
             enemies.set(newId, clone);
           }
         }
       }
+      try {
+        const _n = patchAllBeastsDrops(tt);
+        if (_n > 0) console.info?.(`[TDTN] _ensureHuntBeastsAndTerrains: synced P6/P7 drops for ${_n} beasts (incl. Thiên Yêu/Cổ Yêu).`);
+      } catch {}
     } catch (e) {
       console.warn("[TDTN] _ensureHuntBeastsAndTerrains:", e);
     }
@@ -911,7 +918,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
       try {
         const run = tuTien.game?.state?.run || tuTien.state?.()?.run;
         const nt = run?.modData?.[EE_MOD_ID]?.ntInvasion;
-        if (nt?.active && slot && nt.locId && slot === nt.locId) {
+        if (false && nt?.active && slot && nt.locId && slot === nt.locId) { /* [ARCHIVED] NT Season */
           const boss = NT_SEASON_BOSSES[nt.bossIdx || 0] || NT_SEASON_BOSSES[0];
           if (boss?.eventId && !arr.some((x) => x && x.id === boss.eventId)) {
             arr.unshift({ id: boss.eventId, kind: "su_kien", group: "chuyen_lon" });
@@ -1047,7 +1054,7 @@ export function registerEndgameExpansion(modApi, tuTien) {
       if (have < qty) return { ok: false, msg: `Không đủ số lượng trong túi (có ${have}, cần ${qty}).` };
       bag[itemId] = have - qty;
       if (bag[itemId] <= 0) delete bag[itemId];
-      const gain = qty * 500;
+      const gain = qty * 1000;
       const md = (run.modData = run.modData || {});
       const root = (md[EE_MOD_ID] = md[EE_MOD_ID] || {});
       addRealCongDuc(root, gain);
@@ -1110,6 +1117,8 @@ export function registerEndgameExpansion(modApi, tuTien) {
 
   // Action 1: Ngoại Thần theo mùa
   modApi.addAction("ee_nt_season_fight", (env, arg) => {
+    // [ARCHIVED -> archive_future/nt_season_invasion/]
+    return "khong_tick";
     const run = env?.run, nv = run?.nhanVat;
     if (!nv || run.tran) return "khong_tick";
     const md = getMd(run);

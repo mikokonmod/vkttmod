@@ -502,18 +502,23 @@ export function calcPlayerModPower(run) {
   return _val;
 }
 
+const NT_NAME_RE = /ngọc tảo|tamamo|cao dương|quang cơ|ám cơ|thú vương|kim diện|thiên chiếu|amaterasu|ngoại thần|koyanskaya/i;
+const NT_ID_RE = /thien_dao_thanh_nhan_(nt_|nts_|pet_)/i;
+const NT_TRAIT_RE = /ngoai_than|tamamo/i;
+const NT_TC_RE = /ngoai_than|tamamo_duoi_/i;
+
 export function isOutergodOrTamamoUnit(unit, run) {
   if (!unit) return false;
   try {
     const id = String(unit.id || unit.ma || unit.templateId || unit.enemyId || "");
-    if (/thien_dao_thanh_nhan_(nt_|nts_|pet_)/i.test(id)) return true;
+    if (id && NT_ID_RE.test(id)) return true;
     if (NT_NAME_RE.test(String(unit.ten || unit.name || ""))) return true;
-    if (Array.isArray(unit.traits) && unit.traits.some(t => /ngoai_than|tamamo/i.test(String(t)))) return true;
+    if (Array.isArray(unit.traits) && unit.traits.some(t => NT_TRAIT_RE.test(String(t)))) return true;
     if (run?.nhanVat && (id === "ta" || unit.isPlayer || unit.ten === run.nhanVat.ten)) {
       const nv = run.nhanVat;
       if (NT_NAME_RE.test(String(nv.ten || ""))) return true;
       const tc = Array.isArray(nv.theChat) ? nv.theChat : (nv.theChat ? [nv.theChat] : []);
-      if (tc.some(x => /ngoai_than|tamamo_duoi_/i.test(String(x)))) return true;
+      if (tc.some(x => NT_TC_RE.test(String(x)))) return true;
       const md = run?.modData?.[MOD_ID];
       if (md?.tamamo?.active || md?.ngoaiThan?.active) return true;
     }
@@ -890,7 +895,8 @@ function isAnyBossEnemy(e) {
   if (!e) return false;
   const id = String(e.id || e.ma || e.enemyId || e.templateId || "");
   if (/(thien_dao_thanh_nhan_nt_|thien_dao_thanh_nhan_nts_|_boss_|_v2_boss_)/i.test(id)) return true;
-  if (e.muc === "boss" || e.isBoss) return true;
+  const m = String(e.muc || e.loai || "").toLowerCase();
+  if (m === "boss" || m === "tinh_anh" || m === "dau_dan" || m === "elite" || e.isBoss || e.isElite || e.tinhAnh) return true;
   if (BOSS_NAME_RE.test(String(e.ten || e.name || ""))) return true;
   return false;
 }
@@ -919,15 +925,7 @@ function installBlockQuickBossPatch() {
       });
     }
 
-    const idxToc = names.indexOf("tocChien");
-    const origToc = idxToc >= 0 ? vals?.[idxToc] : null;
-    if (typeof origToc === "function" && typeof setters?.[idxToc] === "function") {
-      setters[idxToc](function (state, ...rest) {
-        const dich = state?.run?.active?.dich || rest?.[0]?.dich || rest?.[1];
-        if (isEncounterBoss(dich)) return null;
-        return origToc.call(this, state, ...rest);
-      });
-    }
+    // NOTE: Do NOT override tocChien to return null — game HUD (NKe) reads result.thang directly.
 
     mod._tdtnBlockBossPatched = true;
     _qcPatched = true;
@@ -983,9 +981,11 @@ function installHardBlockTocChienTran(tuTien) {
       const run = safeGetRun(tuTien);
       const dich = run?.tran?.dich || run?.active?.dich || run?.tran?.enemies || [];
       const reqId = String(run?.tran?.req?.enemyId || run?.tran?.reqId || "");
-      const isNt = /thien_dao_thanh_nhan_nt|nts_|_boss_/i.test(reqId) || isEncounterBoss(dich);
+      const reqMuc = String(run?.tran?.muc || run?.tran?.req?.muc || "").toLowerCase();
+      const isBlockedTier = reqMuc === "boss" || reqMuc === "tinh_anh" || reqMuc === "dau_dan" || reqMuc === "elite";
+      const isNt = isBlockedTier || /thien_dao_thanh_nhan_nt|nts_|_boss_/i.test(reqId) || isEncounterBoss(dich);
       if (isNt) {
-        try { tuTien?.ui?.toast?.("⛔ Không thể Tốc chiến trước Boss / Ngoại Thần!"); } catch {}
+        try { tuTien?.ui?.toast?.("⛔ Không thể Tốc chiến trước Tinh Anh hoặc Boss!"); } catch {}
         return;
       }
       return orig(...args);

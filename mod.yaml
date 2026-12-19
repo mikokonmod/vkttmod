@@ -1,9 +1,10 @@
 id: thien_dao_thanh_nhan
 name: Thiên Đạo Thánh Nhân
-version: 1.2.0
+version: 1.2.1
 api_version: 1
 author: Ngọc Diện Kim Sắc (玉藻の前)
 description: |
+  [v1.2.1] Sửa lỗi event ? biến mất/đổi trên bản đồ, sửa 9 đan dược Section 6 (chỉ số thật + buff bế quan/đột phá), nâng cấp Auto ưu tiên hộ thuẫn cả khi đầy HP, sửa tên Ngự Linh trong Hóa Hình, thêm nút thu gọn & icon ảnh item trong Kho/Túi đồ.
   [v1.2.0] Nâng cấp toàn diện Ngự Linh (9 bậc Huyết Mạch cho Linh Thú, Ngự Thú, Cổ Trùng, Thi Khôi/Quỷ Hồn, Khôi Lỗi;
   Lục–Thập Tam Giai tương đương Chuẩn Thánh; giới hạn 9 slot), hệ thống Cảnh Giới Tiên Đạo (Quỷ Tiên, Địa Tiên → Thánh Nhân),
   3 con đường Chứng Đạo Thánh Nhân, Thánh Vị 7 vị mặc định, Hồng Mông Chi Khí, Hệ Thống Tiến Hóa Thể Chất & Huyết Mạch (Nhân/Yêu),

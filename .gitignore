@@ -1,0 +1,6 @@
+private.pem
+private.pem.txt
+*.key
+*.secret
+.DS_Store
+Thumbs.db

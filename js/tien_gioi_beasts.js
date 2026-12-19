@@ -1,3 +1,4 @@
+import { applyTienGioiDrops } from "./tien_gioi_drops.js";
 // v1.2.0: 8 Yêu Tộc Tiên Giới (72 loài, Bậc 6–17) — ưu tiên lấp khoảng trống B11–13
 // Chỉ đăng ký trong sự kiện ready (KHÔNG truy cập tuTien.content trong boot!).
 // Có chốt chống nạp lặp + gán chân dung yêu thú theo từng tộc qua combatArt.enemyPortrait & assets.set.
@@ -201,6 +202,81 @@ export const TIEN_GIOI_BEAST_CLANS = [
   },
 ];
 
+const CUSTOM_BEAST_PORTRAITS = {
+  xich_diem_loi_ung: "img/enemies/tg_yt_xich_diem_loi_ung.webp",
+  cuu_phong_chuan: "img/enemies/tg_yt_cuu_phong_chuan.webp",
+  cuu_thien_loi_ung: "img/enemies/tg_yt_cuu_thien_loi_ung.webp",
+  nam_minh_ly_hoa_tuoc: "img/enemies/tg_yt_nam_minh_ly_hoa_tuoc.webp",
+  ngu_sac_khong_tuoc: "img/enemies/tg_yt_ngu_sac_khong_tuoc.webp",
+  linh_ho_luc_vi: "img/enemies/tg_yt_linh_ho_luc_vi.webp",
+  huyen_quang_ho: "img/enemies/tg_yt_huyen_quang_ho.webp",
+  bach_vu_cuu_khau: "img/enemies/tg_yt_bach_vu_cuu_khau.webp",
+  thien_tieu_ho_co: "img/enemies/tg_yt_thien_tieu_ho_co.webp",
+  xich_ha_yeu_ho: "img/enemies/tg_yt_xich_ha_yeu_ho.webp",
+  tinh_mi_de_ho: "img/enemies/tg_yt_tinh_mi_de_ho.webp",
+  thai_so_cuu_vi: "img/enemies/tg_yt_thai_so_cuu_vi.webp",
+  hong_hoang_thien_ho: "img/enemies/tg_yt_hong_hoang_thien_ho.webp",
+  thanh_khau_thuy_to: "img/enemies/tg_yt_thanh_khau_thuy_to.webp",
+  thanh_loan_tien_vu: "img/enemies/tg_yt_thanh_loan_tien_vu.webp",
+  tam_tuc_kim_o: "img/enemies/tg_yt_tam_tuc_kim_o.webp",
+  dai_bang_kim_si: "img/enemies/tg_yt_dai_bang_kim_si.webp",
+  phuong_hoang_niet_ban_anh: "img/enemies/tg_yt_phuong_hoang_niet_ban_anh.webp",
+  bach_kim_hung_ho: "img/enemies/tg_yt_bach_kim_hung_ho.webp",
+  xich_viem_toan_nghe: "img/enemies/tg_yt_xich_viem_toan_nghe.webp",
+  huyen_sat_bao: "img/enemies/tg_yt_huyen_sat_bao.webp",
+  canh_kim_bach_ho: "img/enemies/tg_yt_canh_kim_bach_ho.webp",
+  thai_co_cung_ky: "img/enemies/tg_yt_thai_co_cung_ky.webp",
+  hac_am_thon_thien_ho: "img/enemies/tg_yt_hac_am_thon_thien_ho.webp",
+  hon_don_thu: "img/enemies/tg_yt_hon_don_thu.webp",
+  thai_so_thao_thiet: "img/enemies/tg_yt_thai_so_thao_thiet.webp",
+  tru_troi_bach_ho_vuong: "img/enemies/tg_yt_tru_troi_bach_ho_vuong.webp",
+  thuong_minh_huyen_giao: "img/enemies/tg_yt_thuong_minh_huyen_giao.webp",
+  han_bang_giao_long: "img/enemies/tg_yt_han_bang_giao_long.webp",
+  bich_hai_ung_giao: "img/enemies/tg_yt_bich_hai_ung_giao.webp",
+  thuong_co_ung_long: "img/enemies/tg_yt_thuong_co_ung_long.webp",
+  tu_dien_chan_long: "img/enemies/tg_yt_tu_dien_chan_long.webp",
+  hac_thuy_huyen_long: "img/enemies/tg_yt_hac_thuy_huyen_long.webp",
+  hon_nguyen_to_long: "img/enemies/tg_yt_hon_nguyen_to_long.webp",
+  to_long_bat_bo_anh: "img/enemies/tg_yt_to_long_bat_bo_anh.webp",
+  chu_thien_chuc_long: "img/enemies/tg_yt_chu_thien_chuc_long.webp",
+  huyen_thach_linh_quy: "img/enemies/tg_yt_huyen_thach_linh_quy.webp",
+  bang_giap_ngao_quy: "img/enemies/tg_yt_bang_giap_ngao_quy.webp",
+  tram_hai_ba_ha: "img/enemies/tg_yt_tram_hai_ba_ha.webp",
+  bac_minh_huyen_quy: "img/enemies/tg_yt_bac_minh_huyen_quy.webp",
+  thai_am_than_quy: "img/enemies/tg_yt_thai_am_than_quy.webp",
+  cuu_u_huyen_vu: "img/enemies/tg_yt_cuu_u_huyen_vu.webp",
+  phu_nhac_than_ngao: "img/enemies/tg_yt_phu_nhac_than_ngao.webp",
+  dinh_hai_huyen_vu: "img/enemies/tg_yt_dinh_hai_huyen_vu.webp",
+  van_co_can_khon_quy: "img/enemies/tg_yt_van_co_can_khon_quy.webp",
+  bang_phong_yeu_lang: "img/enemies/tg_yt_bang_phong_yeu_lang.webp",
+  nguyet_anh_hoi_lang: "img/enemies/tg_yt_nguyet_anh_hoi_lang.webp",
+  cuong_huyet_liet_lang: "img/enemies/tg_yt_cuong_huyet_liet_lang.webp",
+  ngan_tinh_thien_lang: "img/enemies/tg_yt_ngan_tinh_thien_lang.webp",
+  pha_quan_de_lang: "img/enemies/tg_yt_pha_quan_de_lang.webp",
+  hu_khong_thuc_nguyet_lang: "img/enemies/tg_yt_hu_khong_thuc_nguyet_lang.webp",
+  thai_co_tham_lang: "img/enemies/tg_yt_thai_co_tham_lang.webp",
+  tinh_hai_thien_lang_chu: "img/enemies/tg_yt_tinh_hai_thien_lang_chu.webp",
+  vo_dien_anh_lang: "img/enemies/tg_yt_vo_dien_anh_lang.webp",
+  thai_bach_thach_vien: "img/enemies/tg_yt_thai_bach_thach_vien.webp",
+  linh_moc_cu_vien: "img/enemies/tg_yt_linh_moc_cu_vien.webp",
+  hoa_nhan_kim_vien: "img/enemies/tg_yt_hoa_nhan_kim_vien.webp",
+  thong_ti_vien_hau: "img/enemies/tg_yt_thong_ti_vien_hau.webp",
+  xich_khao_ma_hau: "img/enemies/tg_yt_xich_khao_ma_hau.webp",
+  luc_nhi_di_hau: "img/enemies/tg_yt_luc_nhi_di_hau.webp",
+  linh_minh_thach_hau: "img/enemies/tg_yt_linh_minh_thach_hau.webp",
+  dau_chien_ma_vien: "img/enemies/tg_yt_dau_chien_ma_vien.webp",
+  hon_the_tu_hau_to: "img/enemies/tg_yt_hon_the_tu_hau_to.webp",
+  huyen_giac_te: "img/enemies/tg_yt_huyen_giac_te.webp",
+  tu_van_loc_vuong: "img/enemies/tg_yt_tu_van_loc_vuong.webp",
+  dap_hoa_ky_lan_au: "img/enemies/tg_yt_dap_hoa_ky_lan_au.webp",
+  thai_duong_ky_lan: "img/enemies/tg_yt_thai_duong_ky_lan.webp",
+  bach_trach_chan_thu: "img/enemies/tg_yt_bach_trach_chan_thu.webp",
+  bich_nhan_kim_tinh_thu: "img/enemies/tg_yt_bich_nhan_kim_tinh_thu.webp",
+  thuy_ky_lan_to: "img/enemies/tg_yt_thuy_ky_lan_to.webp",
+  bach_trach_thanh_thu: "img/enemies/tg_yt_bach_trach_thanh_thu.webp",
+  van_thu_chi_hoang: "img/enemies/tg_yt_van_thu_chi_hoang.webp",
+};
+
 export const TIEN_GIOI_BEAST_PORTRAIT_MAP = {};
 
 export const TIEN_GIOI_BEAST_LIST = TIEN_GIOI_BEAST_CLANS.flatMap((c) => {
@@ -216,7 +292,7 @@ export const TIEN_GIOI_BEAST_LIST = TIEN_GIOI_BEAST_CLANS.flatMap((c) => {
           ? "item.thien_dao_thanh_nhan_yeu_dan_7"
           : "item.thien_dao_thanh_nhan_yeu_dan_8";
     const id = `enemy.thien_dao_thanh_nhan_tg_${s.id}`;
-    const portrait = pool[idx % pool.length];
+    const portrait = CUSTOM_BEAST_PORTRAITS[s.id] || pool[idx % pool.length];
     TIEN_GIOI_BEAST_PORTRAIT_MAP[id] = portrait;
     return {
       id,
@@ -250,6 +326,7 @@ export const TIEN_GIOI_BEAST_LIST = TIEN_GIOI_BEAST_CLANS.flatMap((c) => {
 export const TIEN_GIOI_BEAST_COUNT = TIEN_GIOI_BEAST_LIST.length;
 
 export function registerTienGioiBeasts(modApi, tuTien) {
+  if (modApi) globalThis.__tdModApi = modApi;
   if (globalThis.__tdTgBeastsHooked) return;
   globalThis.__tdTgBeastsHooked = true;
 
@@ -287,10 +364,24 @@ export function onTienGioiBeastsReady(modApi, tuTien) {
         if (!enemies.has(e.id)) enemies.set(e.id, e);
       }
     }
+    try { applyTienGioiDrops(tuTien, globalThis.__tdModApi || null); } catch {}
+    const _toAbsUrl = (u) => {
+      if (!u) return "";
+      const s = String(u);
+      if (/^(data:|blob:|https?:|\/mods\/|\/img\/)/.test(s)) return s;
+      try {
+        const r = tuTien?.assets?.resolve?.(s);
+        if (r && /^(data:|blob:|https?:|\/mods\/|\/img\/)/.test(r)) return r;
+      } catch {}
+      return `/mods/thien_dao_thanh_nhan/${s.replace(/^\.?\//, "")}`;
+    };
     if (tuTien?.assets && typeof tuTien.assets.set === "function") {
       for (const [id, url] of Object.entries(TIEN_GIOI_BEAST_PORTRAIT_MAP)) {
-        tuTien.assets.set("enemy", id, url);
-        tuTien.assets.set("portrait", id, url);
+        const absUrl = _toAbsUrl(url);
+        if (absUrl) {
+          tuTien.assets.set("enemy", id, absUrl);
+          tuTien.assets.set("portrait", id, absUrl);
+        }
       }
     }
     if (!globalThis.__tdTgBeastArtPatched && typeof modApi?.patch === "function") {
@@ -300,7 +391,7 @@ export function onTienGioiBeastsReady(modApi, tuTien) {
           try {
             const id = String("string" === typeof enemy ? enemy : enemy?.id || enemy?.enemyId || "");
             const url = TIEN_GIOI_BEAST_PORTRAIT_MAP[id];
-            if (url) return url;
+            if (url) return _toAbsUrl(url);
           } catch {}
           return orig(ctx, enemy, ...rest);
         });

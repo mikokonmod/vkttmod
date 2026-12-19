@@ -1,6 +1,21 @@
 const e=new Map,t=[],o=40;let n=!1;
+const PERF_LS_KEY="mod:thien_dao_thanh_nhan:perf_enabled";
+try{
+  if(typeof globalThis.__tdPerfEnabled==="undefined"&&typeof localStorage!=="undefined"){
+    globalThis.__tdPerfEnabled=localStorage.getItem(PERF_LS_KEY)==="1";
+  }
+}catch{}
+const _isEnabled=()=>globalThis.__tdPerfEnabled===!0;
+export function isPerfMonitorEnabled(){return _isEnabled();}
+export function setPerfMonitorEnabled(on){
+  const v=Boolean(on);
+  globalThis.__tdPerfEnabled=v;
+  try{if(typeof localStorage!=="undefined")localStorage.setItem(PERF_LS_KEY,v?"1":"0");}catch{}
+  if(!v)resetPerfStats();
+  return v;
+}
 function r(n,r){
-  if(!Number.isFinite(r)||r<0)return;
+  if(!_isEnabled()||!Number.isFinite(r)||r<0)return;
   let a=e.get(n);
   a||(a={name:n,calls:0,totalMs:0,maxMs:0,slowCount:0,lastMs:0},e.set(n,a)),
   a.calls+=1,a.totalMs+=r,a.lastMs=r,
@@ -8,7 +23,7 @@ function r(n,r){
   r>=16&&(a.slowCount+=1,t.push({name:n,ms:Math.round(100*r)/100,at:(new Date).toLocaleTimeString()}),t.length>o&&t.shift())
 }
 export function wrapTimed(e,t){
-  if("function"!=typeof t)return t;
+  if("function"!=typeof t||!_isEnabled())return t;
   if(t.__tdTimed)return t;
   const o=function(...o){
     const n="undefined"!=typeof performance?performance.now():Date.now();
@@ -21,7 +36,7 @@ export function wrapTimed(e,t){
   return o.__tdTimed=!0,o
 }
 function wrapSlowOnly(tag,fn,threshold=40){
-  if("function"!=typeof fn||fn.__tdSlowWrapped)return fn;
+  if("function"!=typeof fn||fn.__tdSlowWrapped||!_isEnabled())return fn;
   const w=function(...args){
     const t0="undefined"!=typeof performance?performance.now():Date.now();
     try{return fn.apply(this,args)}
@@ -37,6 +52,8 @@ function wrapSlowOnly(tag,fn,threshold=40){
   return w
 }
 export function installPerfMonitor(e,a){
+  try{globalThis.__tdPerfMonitor={getStats:getPerfReport,reset:resetPerfStats,record:r,wrapTimed:wrapTimed}}catch{}
+  if(!_isEnabled())return e;
   let w=e;
   try{
     if(e&&"object"==typeof e){
@@ -171,7 +188,6 @@ export function installPerfMonitor(e,a){
         last=now
       },2000)
     }catch{}
-    try{globalThis.__tdPerfMonitor={getStats:getPerfReport,reset:resetPerfStats,record:r,wrapTimed:wrapTimed}}catch{}
   }
   return w
 }
@@ -195,7 +211,7 @@ export function formatPerfReportText(){
   }catch{}
   const t=["=== BÁO CÁO HIỆU NĂNG MOD THIÊN ĐẠO THÁNH NHÂN ===",`Thời điểm: ${(new Date).toLocaleString()}`,`DOM nodes: ${e.domNodes}${null!==e.memMb?` | JS Heap: ${e.memMb} MB`:""}`,...(saveLine?[saveLine]:[]),"","Top hàm/hook tốn thời gian nhất:"];
   if(e.rows.length)for(const o of e.rows.slice(0,15))t.push(`- ${o.name}: tổng ${o.totalMs.toFixed(1)}ms | ${o.calls} lần | tb ${o.avgMs.toFixed(2)}ms | max ${o.maxMs.toFixed(1)}ms | chậm(>=16ms): ${o.slowCount}`);
-  else t.push("  (Chưa ghi nhận dữ liệu — hãy thao tác trong game vài giây rồi kiểm tra lại)");
+  else t.push(_isEnabled()?"  (Đang bật đo hiệu năng — chưa ghi nhận hook/lệnh chậm. Nếu vừa bật, hãy tải lại game để gắn đủ bộ đo.)":"  (Đang tắt đo hiệu năng để giảm lag. Bấm nút Bật đo hiệu năng bên dưới rồi tải lại game nếu muốn đo.)");
   if(e.recentSlow.length){
     t.push("","Các lần giật/chậm gần nhất (>=16ms):");
     for(const o of e.recentSlow.slice(0,12))t.push(`- [${o.at}] ${o.name}: ${o.ms}ms`)

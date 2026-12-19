@@ -1418,8 +1418,9 @@ export function createAutoHuntEngine(api, helpers = {}) {
     stCard.appendChild(el("div", "nl-card-t", stTitle));
 
     const btnRow = el("div", "nl-row");
-    btnRow.style.cssText = "display:flex;gap:8px;flex-wrap:wrap;margin-top:6px";
+    btnRow.style.cssText = "display:flex;flex-direction:row;gap:6px;flex-wrap:wrap;align-items:center;justify-content:flex-start;margin-top:6px;";
     const mainBtn = el("button", "nl-btn primary", state.on ? "⏹ Dừng Tự Săn" : "▶ Bắt đầu Tự Săn");
+    mainBtn.style.cssText = "width:auto;flex:0 0 auto;white-space:nowrap;padding:4px 12px;";
     mainBtn.type = "button";
     mainBtn.disabled = !r || !!r.ketThuc;
     mainBtn.onclick = () => {
@@ -1429,6 +1430,7 @@ export function createAutoHuntEngine(api, helpers = {}) {
     btnRow.appendChild(mainBtn);
 
     const pillBtn = el("button", "nl-btn", cfg.showPill ? "Ẩn nút nổi" : "Hiện nút nổi");
+    pillBtn.style.cssText = "width:auto;flex:0 0 auto;white-space:nowrap;padding:4px 12px;";
     pillBtn.type = "button";
     pillBtn.onclick = () => {
       cfg.showPill = !cfg.showPill;
