@@ -834,9 +834,10 @@ export function registerAuxGearBalance(modApi, tuTien) {
     if (fb.enemyDmgCut > 0) tgtMul *= Math.max(0.55, 1 - fb.enemyDmgCut / 100);
     const realm = Number(run?.nhanVat?.canhGioi || 0);
     const modPower = calcPlayerModPower(run);
+    const mode = getBalanceMode(run);
     const baseScale = Math.min(1.5, Math.max(0.30, 0.30 + realm * 0.075 + Math.min(0.60, modPower * 0.004)));
     const ntScale = Math.max(baseScale, 0.45) + 0.25;
-    const snap = { ts: now, travelMul: 1 - travelCut, atkMul, tgtMul, baseScale, ntScale };
+    const snap = { ts: now, travelMul: 1 - travelCut, atkMul, tgtMul, baseScale, ntScale, mode };
     _auxFastCache.set(run, snap);
     return snap;
   };
@@ -873,9 +874,12 @@ export function registerAuxGearBalance(modApi, tuTien) {
       const run = safeGetRun(tuTien);
       if (!run) return val;
       const snap = _getAuxFastSnap(run);
+      const atkIsPlayer = ctx?.attacker?.ma === "ta";
+      const tgtIsPlayer = ctx?.target?.ma === "ta";
+      const mode = snap.mode;
       let dmg = val;
-      if (ctx?.attacker?.ma === "ta") dmg *= snap.atkMul;
-      if (ctx?.target?.ma === "ta") dmg *= snap.tgtMul;
+      if (atkIsPlayer) dmg *= snap.atkMul;
+      if (tgtIsPlayer) dmg *= snap.tgtMul;
       const isNtFight = _isBossName(ctx?.target?.ten) || _isBossName(ctx?.attacker?.ten);
       let scale = isNtFight ? snap.ntScale : snap.baseScale;
       if (scale > 0) {
@@ -883,17 +887,17 @@ export function registerAuxGearBalance(modApi, tuTien) {
           dmg /= (1 + scale * 0.65);
           if (mode === "khieu_chien") {
             const tgtName = String(ctx?.target?.ten || "");
-            const isBoss = /boss|thống lĩnh|chí chủ|chí hoàng|lão tổ|tông chủ|sứ giả|ma tướng|thiên kiêu|yêu vương/i.test(tgtName);
+            const isBoss = _isBossName(tgtName) || /thiên kiêu/i.test(tgtName);
             const maxHp = Number(run?.active?.dich?.find?.(d => d?.ten === tgtName || d?.ma === ctx?.target?.ma)?.khMax || 0);
             if (isBoss && maxHp > 0) dmg = Math.min(dmg, maxHp * 0.28);
           }
         } else if (tgtIsPlayer && !atkIsPlayer) {
           // v1.0.9: Kìm sát thương chiêu đơn boss để không one-hit người chơi (nhưng vẫn đau rát ~60–80% HP)
-          const _atkIsBoss = isNtFight || BOSS_NAME_RE.test(String(ctx?.attacker?.ten || ""));
+          const _atkIsBoss = isNtFight || _isBossName(ctx?.attacker?.ten);
           dmg *= _atkIsBoss ? 0.78 : (1 + scale * 0.12);
         }
         // v1.0.9: Giảm 18% sát thương đòn đồng tâm/linh thú lên Boss (giữ nguyên 100% lên quái thường)
-        if (!atkIsPlayer && ctx?.attacker?.isFamiliar && BOSS_NAME_RE.test(String(ctx?.target?.ten || ""))) {
+        if (!atkIsPlayer && ctx?.attacker?.isFamiliar && _isBossName(ctx?.target?.ten)) {
           dmg *= 0.82;
         }
       }
