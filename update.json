@@ -1,13 +1,13 @@
 {
-  "version": "1.2.4",
+  "version": "1.2.6",
   "manualOnly": false,
   "files": {
-    "mod.yaml": "bIzPX4sZqnZII7YsBQLXqBgIWZq0Ay3+qtQEGsMC/iI=",
-    "main.js": "bJ+ae5AI2vlTi7QulOLtor4QmUeLqOuTGx/R7qEG0q4=",
-    "js/auto_update_engine.js": "KlxVbeB8ZAexLs+cix4LbwnntUk9VZc8hiKw/8ifi/M="
+    "mod.yaml": "p2yNUH89tT8oo6HTpLINMLOt9MkMf5V1lKOHFtyyUmg=",
+    "main.js": "fB+eMVyI2ijyZSIRomT8B04k+lYc/dadWop0IDSrYrE=",
+    "js/auto_update_engine.js": "LVhie8S11uL0iiOeBxF546WfsTyW3bFjpqS2iRF762A="
   },
   "remove": [],
-  "manifestSig": "LHghFz+NLDnGO5nGlGb8jsuZJkpzMExT8wnGhUG9PZus5kpxkERsyvXpy4cOcyYdWaLontPaZX/sOJ2GbXxKAg==",
-  "notes": "Tối ưu diệt lag CPU & GC trong main.js: bỏ ghép chuỗi template-key ở cache eligible (~52% CPU) & khopNoi (~8% CPU), chuyển sang WeakMap/bucket theo tham chiếu object, lọc sớm tags.canh_gioi; cập nhật CURRENT_VERSION bộ tự cập nhật lên 1.2.4.",
+  "manifestSig": "t9U4LclfsPiIof6P2jATHRlLJ1f69g7uyciL2hme0h27tsjwGBtPV5pS4vCjuH2aRT54sb9RLXQ221OalMUhDA==",
+  "notes": "Tối ưu sâu cho điện thoại: cache tĩnh world.info(slot), lọc sớm inline 5 tag vùng (cap_nen, dia_hinh, quoc_gia, toc_yeu, the_luc) ngay trong pickEncounterFor & eligible trước khi gọi logic gốc/clone requires, đổi cache eligible sang giới hạn theo từng slot (96 slot, không xóa trắng toàn bộ cache khi vượt ngưỡng).",
   "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip"
 }
