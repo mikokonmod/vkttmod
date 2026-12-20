@@ -1,14 +1,28 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "minGameVersion": "1",
   "baseUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/",
   "zipUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
   "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
-  "manualOnly": true,
-  "notes": "Bản cập nhật v1.2.1 tăng từ ~1.300 lên ~1.500 file nên chỉ hiển thị thông báo. Vui lòng tự tải xuống file thien_dao_thanh_nhan.zip mới hoặc cài lại từ link GitHub của mod.",
-  "changelog": "v1.2.1: Thẻ thông tin vật phẩm gốc (ui.kit.itemCard) trong Wiki Mod & Vật phẩm; làm lại Bách Khoa Thể Chất + đủ 5 giai đoạn buff/debuff Ngoại Thần; tối ưu UI Tách Thay Thế, Tự Tách, Tự Săn, Hóa Hình, Trả Ơn, Ngự Linh nền trắng; Tế Pháp Khí thu gọn (+1.000 CĐ); chặn Tốc chiến Tinh Anh & Boss an toàn (fix sập HUD); công tắc BẬT/TẮT đo hiệu năng; sửa event ? bản đồ, 9 đan dược Section 6 & Auto hộ thuẫn.",
-  "files": null,
+  "manualOnly": false,
+  "notes": "Bản cập nhật v1.2.2 hỗ trợ tự động tải 13 file thay đổi/thêm mới trực tiếp trong game.",
+  "changelog": "v1.2.2: Mở rộng Khắc vào chân linh (Bến Vong Xuyên) 6 mục 10 bậc + Túi/Hành trang lên 10 bậc; Đạo Lữ Tự Do (cùng giới, nhiều đạo lữ, không ghen/kết thù, vẫn sinh con); hiển thị Chỗ ở hiện tại thật của NPC + ẩn cảnh báo chỗ cũ; Cải Tử Hoàn Sinh (10.000 Công Đức, +100 năm thọ nguyên, giữ quan hệ cũ); tách Menu NPC nổi riêng + thông báo kiểu Messenger; NPC Sống Động (tặng quà, theo đuổi, hộp thư, ký ức); Hồn AI BYOK cho 1 NPC cố định (túi đồ 30 ô, tự chủ, ngữ cảnh thật, tâm trạng, ký ức dài hạn); tối ưu cache giảm lag.",
+  "files": {
+    "js/auto_update_engine.js": "UOgoFMQ9U5oSl7Aa6bHe9FJ2VqT4DOpQP4wpWpHKp3A=",
+    "js/cong_duc_engine.js": "0jZedDoF3E4YAUiWL2smxdbdCzz9jA9+w+mVL8le+s0=",
+    "js/dao_lu_engine.js": "wTh9r77S66dN4SVkJOnYWuwOPBROZIJOSSPE3XESJqg=",
+    "js/endgame_expansion_ui.js": "15WVehf+mIkhMpQBDzCqQLXCv01NZiQhgYRuJ9CTSaE=",
+    "js/htt_compat_engine.js": "UIxgfGfA19Hh2q8S5Anu8kNCmixDQ9dXeyEFL+dsX6w=",
+    "js/npc_ai_engine.js": "5uFSemNPc4tgm5lL4or1a5aPMtiZ9KpzlCQwUYGjsXA=",
+    "js/npc_hub_ui.js": "KCcEsE2aFzWHNpRU9vWzeHqyPRLBSxuS90qLXU35Ls4=",
+    "js/npc_living_engine.js": "ABOMR5jmzzecddro0MAzSaJrBHkA13vB2AGov01Th3Q=",
+    "js/npc_place_engine.js": "1WIGmy7z70pLiEoQ6g54JVy+K2aDutqVfJPJCgrjJJQ=",
+    "js/npc_revive_engine.js": "CJAgUIVerc3jO3iN1FVx6br78NTB6F+RA54fpUMLmGk=",
+    "js/vong_xuyen_carvings.js": "KZVpLmcwT8j0gv7JkzBeZq9zQ3eNmdSUZsppG/2oD/w=",
+    "main.js": "3G+BkrkUUQTtDl2vGBkPIELMvVouLb+TUpdpeW4blDY=",
+    "mod.yaml": "CtB64Pl2O9kI8u9gqstcFXjytK0/o6odxAmvhnDUtSk="
+  },
   "remove": [],
-  "manifestSig": "LEqbLh/pxJLEo7qJz+ybWF3ZHQ6ak7gYRxVSEWoNLhfwGBb+1pu/aZd2Cbqfo+7E3TUGVq1sq65L4fJH4kYPBw==",
-  "signature": "Erddya9Sn5DSyPOpeRmY3o0kKD94Lv9zlhM8D8ygjQUtczoeP101fSg856urZciMzfiGIDur9YZMLqt6hjMeAA=="
+  "manifestSig": "VzW4knzS50uH6MJ7aGBxNsCS78bAaOlMAEDSDmm5DcNFaSiNS6/p0cmoydd6LzGPHsJZLmvNr/cslfkTSIqTCQ==",
+  "signature": "79yj8Vm11iY/s++ipvGsLhrt75ztR+v3A0Vt+Qnt2xgsFdWi2mB6kVo8D55fkFy5TX7eOAvXodkHhKEiSIIhBA=="
 }

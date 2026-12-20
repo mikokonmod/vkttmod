@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.1"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.2"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.1");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.2");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1228,7 +1228,22 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
-      ver: "v1.2.1 (Mới nhất · Bản chính thức)",
+      ver: "v1.2.2",
+      date: "Mở rộng Bến Vong Xuyên · Khắc vào chân linh (mục Căn cốt)",
+      getSections: () => [
+        {
+          title: "Nội dung mới (v1.2.2 test)",
+          items: [
+            "Khắc vào chân linh (mục Căn cốt): thêm 6 nâng cấp mới (10 nấc) áp dụng cho Ngọc Tảo Tiền và toàn bộ ngẫu nhiên luân hồi — Công Đức (+10% → +100% từ mọi nguồn), Căn Cốt / Thần Thức / Thân Pháp (+3 → +40), Đạo Tâm / Ngộ Tính (+3 → +40).",
+            "Mở rộng Túi đồ (mo_khoa.tui) lên 10 nấc (+15/+20/+25/+30/+40 ô túi, giá 480/680/920/1.200/1.600) và Hành trang (mo_khoa.hanh_trang) lên 10 nấc (+500/+850/+1.000/+1.500/+2.000 linh thạch, giá 260/400/580/820/1.150).",
+            "Đạo Lữ Tự Do (js/dao_lu_engine.js): cho phép kết đạo lữ cùng giới tính và nhiều đạo lữ, tắt hoàn toàn ghen tuông và kết thù do đạo lữ, vẫn sinh con bình thường kể cả khi cùng giới.",
+            "Tối ưu hiệu năng từ báo cáo lag: thêm cache hasSlot theo bản đồ trong travelYears (htt_compat_engine.js) và cache _tdtnIsSectExcluded trong buildShopView (main.js).",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.1 (Bản chính thức)",
       date: "Thẻ thông tin gốc trong Wiki, Thể Chất & Ngoại Thần, tối ưu giao diện, chặn Tốc chiến Tinh Anh/Boss, công tắc đo hiệu năng & bản ký Ed25519",
       getSections: () => [
         {

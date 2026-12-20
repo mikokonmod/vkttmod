@@ -1,5 +1,6 @@
 import { isTamamoActive } from "./ngoai_than_engine.js";
 import { getTamamoDifficultyProfile, isScalingDifficultyActive } from "./tamamo_difficulty.js";
+import { getVongXuyenCongDucBonusPct } from "./vong_xuyen_carvings.js";
 
 function numVal(v) {
   if (typeof v === "number" && Number.isFinite(v)) return v;
@@ -74,8 +75,11 @@ export function getCongDucMultiplierInfo(run, api, ensureRootStore, ensureDaoSta
   const root = rootOverride || (ensureRootStore ? ensureRootStore(run) : (run.modData?.thien_dao_thanh_nhan || {}));
   const dao = ensureDaoState ? ensureDaoState(root) : (root.dao || {});
   try {
-    const bonus = Number(api?.state?.()?.meta?.modBonus?.congDucMult || 0);
-    if (Number.isFinite(bonus) && bonus > 0) res.metaBonus = bonus;
+    const meta = api?.state?.()?.meta;
+    const bonus = Number(meta?.modBonus?.congDucMult || 0);
+    const vxBonus = Number(getVongXuyenCongDucBonusPct(meta) || 0);
+    const totalMeta = (Number.isFinite(bonus) && bonus > 0 ? bonus : 0) + (Number.isFinite(vxBonus) && vxBonus > 0 ? vxBonus : 0);
+    if (totalMeta > 0) res.metaBonus = totalMeta;
   } catch {}
   if (dao.path === "cong_duc") res.pathBonus = 0.15;
   res.realmBonus = Math.min(2, Math.max(0, Number(nv.canhGioi || 0)) / 17 * 2);
@@ -105,7 +109,9 @@ export function applyCongDuc(run, delta, reason, cat, api, ensureRootStore, ensu
     try {
       const meta = api?.state?.()?.meta;
       const bonus = Number(meta?.modBonus?.congDucMult || 0);
+      const vxBonus = Number(getVongXuyenCongDucBonusPct(meta) || 0);
       if (Number.isFinite(bonus) && bonus > 0) mult += bonus;
+      if (Number.isFinite(vxBonus) && vxBonus > 0) mult += vxBonus;
     } catch {}
     if (dao.path === "cong_duc") mult += 0.15;
     const realmBonus = Math.min(2, Math.max(0, Number(nv.canhGioi || 0)) / 17 * 2);
