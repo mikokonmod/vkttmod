@@ -155,7 +155,7 @@ export function timDiaDanhGanNhat(api, run, keyword = "", limit = 12) {
   const entries = typeof slotsMap.entries === "function" ? slotsMap.entries() : Object.entries(slotsMap);
   for (const [sid, sl] of entries) {
     if (!sl || sid === curId) continue;
-    const info = typeof api.world.info === "function" ? api.world.info(sid) : null;
+    const info = (typeof api.world.info === "function" && (!api.world.hasSlot || api.world.hasSlot(sid))) ? (() => { try { return api.world.info(sid); } catch { return null; } })() : null;
     const ten = info?.ten || sl.ten || sid;
     const loai = info?.loai || sl.loai || "";
     if (q) {

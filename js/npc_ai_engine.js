@@ -151,7 +151,7 @@ export function resolvePlaceName(run, api, slotId) {
       const n = world.ten(slotId);
       if (n) return String(n);
     }
-    if (world && typeof world.slot === "function") {
+    if (world && typeof world.slot === "function" && (typeof world.hasSlot !== "function" || world.hasSlot(slotId))) {
       const s = world.slot(slotId);
       if (s?.ten || s?.name) return String(s.ten || s.name);
     }

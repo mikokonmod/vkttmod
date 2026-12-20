@@ -1,28 +1,30 @@
 {
-  "version": "1.2.2",
-  "minGameVersion": "1",
-  "baseUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/",
-  "zipUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
-  "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
+  "id": "thien_dao_thanh_nhan",
+  "version": "1.2.3",
   "manualOnly": false,
-  "notes": "Bản cập nhật v1.2.2 hỗ trợ tự động tải 13 file thay đổi/thêm mới trực tiếp trong game.",
-  "changelog": "v1.2.2: Mở rộng Khắc vào chân linh (Bến Vong Xuyên) 6 mục 10 bậc + Túi/Hành trang lên 10 bậc; Đạo Lữ Tự Do (cùng giới, nhiều đạo lữ, không ghen/kết thù, vẫn sinh con); hiển thị Chỗ ở hiện tại thật của NPC + ẩn cảnh báo chỗ cũ; Cải Tử Hoàn Sinh (10.000 Công Đức, +100 năm thọ nguyên, giữ quan hệ cũ); tách Menu NPC nổi riêng + thông báo kiểu Messenger; NPC Sống Động (tặng quà, theo đuổi, hộp thư, ký ức); Hồn AI BYOK cho 1 NPC cố định (túi đồ 30 ô, tự chủ, ngữ cảnh thật, tâm trạng, ký ức dài hạn); tối ưu cache giảm lag.",
-  "files": {
-    "js/auto_update_engine.js": "UOgoFMQ9U5oSl7Aa6bHe9FJ2VqT4DOpQP4wpWpHKp3A=",
-    "js/cong_duc_engine.js": "0jZedDoF3E4YAUiWL2smxdbdCzz9jA9+w+mVL8le+s0=",
-    "js/dao_lu_engine.js": "wTh9r77S66dN4SVkJOnYWuwOPBROZIJOSSPE3XESJqg=",
-    "js/endgame_expansion_ui.js": "15WVehf+mIkhMpQBDzCqQLXCv01NZiQhgYRuJ9CTSaE=",
-    "js/htt_compat_engine.js": "UIxgfGfA19Hh2q8S5Anu8kNCmixDQ9dXeyEFL+dsX6w=",
-    "js/npc_ai_engine.js": "5uFSemNPc4tgm5lL4or1a5aPMtiZ9KpzlCQwUYGjsXA=",
-    "js/npc_hub_ui.js": "KCcEsE2aFzWHNpRU9vWzeHqyPRLBSxuS90qLXU35Ls4=",
-    "js/npc_living_engine.js": "ABOMR5jmzzecddro0MAzSaJrBHkA13vB2AGov01Th3Q=",
-    "js/npc_place_engine.js": "1WIGmy7z70pLiEoQ6g54JVy+K2aDutqVfJPJCgrjJJQ=",
-    "js/npc_revive_engine.js": "CJAgUIVerc3jO3iN1FVx6br78NTB6F+RA54fpUMLmGk=",
-    "js/vong_xuyen_carvings.js": "KZVpLmcwT8j0gv7JkzBeZq9zQ3eNmdSUZsppG/2oD/w=",
-    "main.js": "3G+BkrkUUQTtDl2vGBkPIELMvVouLb+TUpdpeW4blDY=",
-    "mod.yaml": "CtB64Pl2O9kI8u9gqstcFXjytK0/o6odxAmvhnDUtSk="
+  "zip": {
+    "name": "thien_dao_thanh_nhan.zip",
+    "sha256": "9d4d4b9a141986d0b6747dfc41d87e7f9c3d6cf1b07141a07a90f19dee6166ae",
+    "size": 34644765,
+    "sig": "+74DS86QkIdM/t+YAEuOa4e+NWGNTP5PsryNo2y3ZevSr2aW5f8pDGGyHVAh6N2ArXKOyIl9qy2DTIpJN9TsBw=="
   },
-  "remove": [],
-  "manifestSig": "VzW4knzS50uH6MJ7aGBxNsCS78bAaOlMAEDSDmm5DcNFaSiNS6/p0cmoydd6LzGPHsJZLmvNr/cslfkTSIqTCQ==",
-  "signature": "79yj8Vm11iY/s++ipvGsLhrt75ztR+v3A0Vt+Qnt2xgsFdWi2mB6kVo8D55fkFy5TX7eOAvXodkHhKEiSIIhBA=="
+  "delta": {
+    "mod.yaml": {
+      "sha256": "aa36dd334b127aae72aea2deebd196d90784a154d8c1e6ec6ce40ed5ca4d94b8",
+      "size": 4048
+    },
+    "js/htt_compat_engine.js": {
+      "sha256": "cc62d83092d068ae4390ea21348fccd719ddfb2e0fba329fa6148a050a19e990",
+      "size": 7810
+    },
+    "js/qol_community_engine.js": {
+      "sha256": "2e323aed3dcc00810648f0c8d35c51a7c72a0bafe2dd597eaab46b6624d39386",
+      "size": 51160
+    },
+    "js/npc_ai_engine.js": {
+      "sha256": "02c88a6ac76bc47d8ce650ce5eb20714222793ed93e8a54d14e2a1337c003120",
+      "size": 36427
+    }
+  },
+  "sig": "PEsKnwRafln1Cmc+6U889IPEh6QZPMO1kJkJCGW4mkE5v/bH2Cac/0lvq6sNlPXjJ/C21VC004SZ/G1cAUrrDQ=="
 }
