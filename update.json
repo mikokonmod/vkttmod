@@ -1,30 +1,14 @@
 {
-  "id": "thien_dao_thanh_nhan",
   "version": "1.2.3",
   "manualOnly": false,
-  "zip": {
-    "name": "thien_dao_thanh_nhan.zip",
-    "sha256": "9d4d4b9a141986d0b6747dfc41d87e7f9c3d6cf1b07141a07a90f19dee6166ae",
-    "size": 34644765,
-    "sig": "+74DS86QkIdM/t+YAEuOa4e+NWGNTP5PsryNo2y3ZevSr2aW5f8pDGGyHVAh6N2ArXKOyIl9qy2DTIpJN9TsBw=="
+  "files": {
+    "mod.yaml": "qjbdM0sSeq5yrqLe69GW2QeEoVTYwebsbOQO1cpNlLg=",
+    "js/htt_compat_engine.js": "zGLYMJLQaK5DkOohNI/M1xnd+y4PujKfphSKBQoZ6ZA=",
+    "js/qol_community_engine.js": "LjI67T3MAIEGSPDI01xRp8cqC6/i3Vl+qrRrZiTTk4Y=",
+    "js/npc_ai_engine.js": "AsiKasdrxH2M5lDOXrIHFCInk+2T6KVNFOKhM3wAMSA="
   },
-  "delta": {
-    "mod.yaml": {
-      "sha256": "aa36dd334b127aae72aea2deebd196d90784a154d8c1e6ec6ce40ed5ca4d94b8",
-      "size": 4048
-    },
-    "js/htt_compat_engine.js": {
-      "sha256": "cc62d83092d068ae4390ea21348fccd719ddfb2e0fba329fa6148a050a19e990",
-      "size": 7810
-    },
-    "js/qol_community_engine.js": {
-      "sha256": "2e323aed3dcc00810648f0c8d35c51a7c72a0bafe2dd597eaab46b6624d39386",
-      "size": 51160
-    },
-    "js/npc_ai_engine.js": {
-      "sha256": "02c88a6ac76bc47d8ce650ce5eb20714222793ed93e8a54d14e2a1337c003120",
-      "size": 36427
-    }
-  },
-  "sig": "PEsKnwRafln1Cmc+6U889IPEh6QZPMO1kJkJCGW4mkE5v/bH2Cac/0lvq6sNlPXjJ/C21VC004SZ/G1cAUrrDQ=="
+  "remove": [],
+  "manifestSig": "/ggy9GRzkm0hbReUUH1sHFb72ccc/c3E5huBl95Kedd8ep8xGd8OaDR5MVkEsm0QBDtWUa3kLGOe3USG/hm9DA==",
+  "notes": "Sửa lỗi Không có slot slot.2053 (MissingSlotError) khi vào game/tải save khác bản đồ.",
+  "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip"
 }
