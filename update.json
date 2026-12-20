@@ -1,14 +1,13 @@
 {
-  "version": "1.2.3",
+  "version": "1.2.4",
   "manualOnly": false,
   "files": {
-    "mod.yaml": "qjbdM0sSeq5yrqLe69GW2QeEoVTYwebsbOQO1cpNlLg=",
-    "js/htt_compat_engine.js": "zGLYMJLQaK5DkOohNI/M1xnd+y4PujKfphSKBQoZ6ZA=",
-    "js/qol_community_engine.js": "LjI67T3MAIEGSPDI01xRp8cqC6/i3Vl+qrRrZiTTk4Y=",
-    "js/npc_ai_engine.js": "AsiKasdrxH2M5lDOXrIHFCInk+2T6KVNFOKhM3wAMSA="
+    "mod.yaml": "bIzPX4sZqnZII7YsBQLXqBgIWZq0Ay3+qtQEGsMC/iI=",
+    "main.js": "bJ+ae5AI2vlTi7QulOLtor4QmUeLqOuTGx/R7qEG0q4=",
+    "js/auto_update_engine.js": "KlxVbeB8ZAexLs+cix4LbwnntUk9VZc8hiKw/8ifi/M="
   },
   "remove": [],
-  "manifestSig": "/ggy9GRzkm0hbReUUH1sHFb72ccc/c3E5huBl95Kedd8ep8xGd8OaDR5MVkEsm0QBDtWUa3kLGOe3USG/hm9DA==",
-  "notes": "Sửa lỗi Không có slot slot.2053 (MissingSlotError) khi vào game/tải save khác bản đồ.",
+  "manifestSig": "LHghFz+NLDnGO5nGlGb8jsuZJkpzMExT8wnGhUG9PZus5kpxkERsyvXpy4cOcyYdWaLontPaZX/sOJ2GbXxKAg==",
+  "notes": "Tối ưu diệt lag CPU & GC trong main.js: bỏ ghép chuỗi template-key ở cache eligible (~52% CPU) & khopNoi (~8% CPU), chuyển sang WeakMap/bucket theo tham chiếu object, lọc sớm tags.canh_gioi; cập nhật CURRENT_VERSION bộ tự cập nhật lên 1.2.4.",
   "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip"
 }

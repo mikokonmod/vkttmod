@@ -1,9 +1,10 @@
 id: thien_dao_thanh_nhan
 name: Thiên Đạo Thánh Nhân
-version: 1.2.3
+version: 1.2.4
 api_version: 1
 author: Ngọc Diện Kim Sắc (玉藻の前)
 description: |
+  [v1.2.4] Tối ưu diệt lag CPU & GC trong main.js: bỏ ghép chuỗi template-key ở cache eligible (từng chiếm ~52% CPU / 16.000 key) và cache khopNoi (từng chiếm ~8% CPU), chuyển sang cache theo tham chiếu object (WeakMap lồng nhau & bucket theo sweep), thêm lọc sớm tags.canh_gioi; đồng bộ CURRENT_VERSION bộ tự cập nhật lên 1.2.4.
   [v1.2.3] Sửa lỗi Uncaught Error: Không có slot slot.2053 (MissingSlotError) khi vào game/tải save khác bản đồ (tự động lọc slot lỗi & bảo vệ world.slot/world.info).
   [v1.2.1] Sửa lỗi event ? biến mất/đổi trên bản đồ, sửa 9 đan dược Section 6 (chỉ số thật + buff bế quan/đột phá), nâng cấp Auto ưu tiên hộ thuẫn cả khi đầy HP, sửa tên Ngự Linh trong Hóa Hình, thêm nút thu gọn & icon ảnh item trong Kho/Túi đồ.
   [v1.2.0] Nâng cấp toàn diện Ngự Linh (9 bậc Huyết Mạch cho Linh Thú, Ngự Thú, Cổ Trùng, Thi Khôi/Quỷ Hồn, Khôi Lỗi;
