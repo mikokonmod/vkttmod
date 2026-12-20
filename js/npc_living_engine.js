@@ -5,10 +5,10 @@
 // - Kèm công tắc bật/tắt lưu trong localStorage
 
 export const NPC_LIVING_LS_KEY = "mod:thien_dao_thanh_nhan:npc_living_cfg";
-const MAX_INBOX = 25;
-const MAX_NOTES_PER_NPC = 8;
-const MAX_EVENTS_PER_YEAR = 2;
-const MAX_SCAN_NPCS = 30;
+const MAX_INBOX = 45;
+const MAX_NOTES_PER_NPC = 16;
+const MAX_EVENTS_PER_YEAR = 4;
+const MAX_SCAN_NPCS = 60;
 
 let _livingMessengerHook = null;
 export function setNpcLivingMessengerHook(fn) { _livingMessengerHook = typeof fn === 'function' ? fn : null; }
@@ -137,7 +137,7 @@ function collectCandidateNpcs(run) {
     const p = prio[npc.danhPhan] ?? (npc.pinned ? 5 : 99);
     const aff = Number(npc.haoCam || 0);
     if (p > 6 && !npc.pinned) continue;
-    if (npc.danhPhan === "bang_huu" && aff < 40 && !npc.pinned) continue;
+    if (npc.danhPhan === "bang_huu" && aff < 30 && !npc.pinned) continue;
     list.push({ id, npc, score: p * 10 - Math.min(9, Math.floor(aff / 15)) });
   }
   list.sort((a, b) => a.score - b.score);
@@ -228,7 +228,8 @@ export function stepNpcLiving(run, api) {
     const { id, npc } = cand;
     const mem = getNpcMemory(run, id);
     const name = getNpcName(npc);
-    const cooldown = mem.revivedByPlayer ? 6 : 10;
+    const isCoreRel = npc.danhPhan === "dao_lu" || npc.danhPhan === "concubine" || npc.danhPhan === "su_phu" || npc.danhPhan === "de_tu" || npc.danhPhan === "tri_ky" || npc.danhPhan === "ket_nghia" || npc.pinned;
+    const cooldown = mem.revivedByPlayer ? 4 : (isCoreRel ? 6 : 10);
     if (nowYear - (mem.lastEventYear || -999) < cooldown) continue;
     const aff = Number(npc.haoCam || 0);
     const sinceContact = nowYear - Number(npc.namGapCuoi ?? mem.lastContactYear ?? nowYear);

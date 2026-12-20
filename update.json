@@ -1,13 +1,21 @@
 {
-  "version": "1.2.6",
-  "manualOnly": false,
+  "version": "1.2.7",
+  "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip",
+  "changelog": "Tối ưu sâu hiệu suất theo báo cáo perf v1.2.6 (effectiveStat, placeLine, computeMeridians, modify:damage, travelYears); thu hẹp giới hạn NPC không quan hệ (65 sống / 15 chưa gặp / 25 sơ giao); tăng giới hạn NPC quan trọng (60 quét / 45 thư / 16 ký ức / 4 sự kiện mỗi năm); giữ nguyên NPC AI; cập nhật Change Log trong menu.",
   "files": {
-    "mod.yaml": "p2yNUH89tT8oo6HTpLINMLOt9MkMf5V1lKOHFtyyUmg=",
-    "main.js": "fB+eMVyI2ijyZSIRomT8B04k+lYc/dadWop0IDSrYrE=",
-    "js/auto_update_engine.js": "LVhie8S11uL0iiOeBxF546WfsTyW3bFjpqS2iRF762A="
+    "mod.yaml": "d864dfd00aaa67335f21b6b4a4592ea6aab8151989cc606812b1d45e480f2bfe",
+    "main.js": "9b7e337837d22011156fbd59ff1e5ac4abd62d56915b6321fb461d9ddd290edc",
+    "js/auto_update_engine.js": "2b2a2d874ba0ae357fdf05f8f7451c88ace9908d31f2dc96f06fd6d1ab7fda20",
+    "js/endgame_expansion_engine.js": "d105b333ddf71678682d476d5affbcd0cfabe14b7ae7a558f4de6fa393864ec8",
+    "js/endgame_expansion_ui.js": "2e429527fd6a7491557ffac8b409afe1c0bfe653197daf18a03b5e543d59cad7",
+    "js/npc_place_engine.js": "eac293a798e4e57d050a4d173b2c98da47baf31db715d80f03155b24b914deb1",
+    "js/npc_living_engine.js": "138deefdcdc18826ea754fb8cdfb697031477c05e754ad45ba4a95fa28be3f98",
+    "js/qol_community_engine.js": "c002de39ee219578427ed1849ddf1a9a566b1b5101ce9cd319cf66638447fc95",
+    "js/item_sets_engine.js": "b4d06c9b86d0fcaff1da8038ccfdcd56e635d3698403bfbe305644b2e891a0e4",
+    "js/aux_gear_balance_engine.js": "136ed65af978d3ed82ea98c2c6fa603fe9014de8c1caa0d2028a509095061f3c",
+    "js/ngoai_than_engine.js": "5e569783a689d1c230e5ad6b7cabfd7b1db14b7cc620516523c39918e839ae78",
+    "js/hardcore_battle_engine.js": "14ab1f97a653cb57bffa40e2f2b0932377d850c482056add14b16cd6edaa3d18"
   },
   "remove": [],
-  "manifestSig": "t9U4LclfsPiIof6P2jATHRlLJ1f69g7uyciL2hme0h27tsjwGBtPV5pS4vCjuH2aRT54sb9RLXQ221OalMUhDA==",
-  "notes": "Tối ưu sâu cho điện thoại: cache tĩnh world.info(slot), lọc sớm inline 5 tag vùng (cap_nen, dia_hinh, quoc_gia, toc_yeu, the_luc) ngay trong pickEncounterFor & eligible trước khi gọi logic gốc/clone requires, đổi cache eligible sang giới hạn theo từng slot (96 slot, không xóa trắng toàn bộ cache khi vượt ngưỡng).",
-  "downloadUrl": "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/thien_dao_thanh_nhan.zip"
+  "manifestSig": "e//orInEWPhu+3OCXSk0CU2ZIJmSkrRBQBwy7B+lQJwM5mD8LV4ReTrULoZpdC7KC1OSUZYuJ++GjnW+ee3rAg=="
 }

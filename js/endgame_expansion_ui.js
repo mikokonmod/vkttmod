@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.2"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.7"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.2");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.7");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1163,7 +1163,7 @@ export function mountChangelogDom(container) {
           }
           return 0;
         };
-        res = { currentVersion: "1.2.1", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.2.1") > 0), canInGame: false, manualOnly: true, changedFiles: [] };
+        res = { currentVersion: "1.2.7", remote: data, hasUpdate: !!(remVer && cmp(remVer, "1.2.7") > 0), canInGame: false, manualOnly: true, changedFiles: [] };
       }
 
       if (res.hasUpdate) {
@@ -1227,6 +1227,79 @@ export function mountChangelogDom(container) {
   container.append(head);
 
   const versions = [
+    {
+      ver: "v1.2.7",
+      date: "Tối ưu sâu hiệu suất (PC & điện thoại) · Cân bằng lại giới hạn NPC",
+      getSections: () => [
+        {
+          title: "Cân bằng hệ thống NPC",
+          items: [
+            "Thu hẹp giới hạn NPC không có quan hệ (qol_community_engine.js): giảm ngưỡng giữ NPC sống từ 100 → 65 (softCap 120 → 75), giữ tối đa 15 NPC chưa gặp ở xa và 25 NPC quen biết sơ giao (không hảo cảm, không quan hệ); tuyệt đối bảo toàn NPC thân thiết, cùng vị trí/môn phái hoặc được mod tham chiếu.",
+            "Tăng giới hạn cho NPC quan trọng (npc_living_engine.js): quét tối đa 60 NPC (cũ 30), hộp thư 45 thư (cũ 25), ký ức 16 dòng/NPC (cũ 8), tối đa 4 sự kiện/năm (cũ 2); giảm thời gian chờ sự kiện cho đạo lữ/sư đồ/tri kỷ/kết nghĩa xuống 6 năm (hồi sinh: 4 năm), mở ngưỡng bằng hữu từ hảo cảm 30.",
+            "Giữ nguyên NPC có hồn AI (npc_ai_engine.js) như hiện tại.",
+          ],
+        },
+        {
+          title: "Tối ưu hiệu suất từ báo cáo perf v1.2.6",
+          items: [
+            "effectiveStat (endgame_expansion_engine.js): lọc sớm chỉ xử lý an_tuc / liem_tuc / anTuc / khang_tam_ma (bỏ qua >95% trong 156k lần gọi).",
+            "placeLine (npc_place_engine.js): gỡ bỏ lớp bọc rỗng trên 40k lần gọi.",
+            "computeMeridians (ngoai_than_engine.js): gộp 2 lớp bọc trùng lặp thành 1 (44k lần gọi).",
+            "modify:damage & travelYears: thêm snapshot cache WeakMap/TTL (150–180ms) và cache regex tên boss ở aux_gear_balance_engine.js, item_sets_engine.js và hardcore_battle_engine.js (giảm tải trên 1,64 triệu lượt sát thương và 106k lần tính đường).",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.6",
+      date: "Tối ưu sâu cho điện thoại",
+      getSections: () => [
+        {
+          title: "Hiệu suất & Bộ nhớ",
+          items: [
+            "Cache tĩnh world.info(slot), lọc sớm inline 5 tag vùng (cap_nen, dia_hinh, quoc_gia, toc_yeu, the_luc) trong pickEncounterFor & eligible.",
+            "Đổi cache eligible sang giới hạn FIFO theo từng slot (96 slot) thay vì xóa trắng toàn bộ cache khi vượt ngưỡng.",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.5",
+      date: "Tối ưu core/encounter/director",
+      getSections: () => [
+        {
+          title: "Hiệu suất",
+          items: [
+            "Thay pickEncounterFor bằng chỉ mục noiIndex (bỏ spread [...encounters.values()].filter và closure LQe từng chiếm 81,6% CPU).",
+            "Thêm cache O(1) cho activeNodeCount và sửa điều kiện lọc sớm !r && tags.canh_gioi trong eligible.",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.4",
+      date: "Tối ưu cache eligible & khopNoi trong main.js",
+      getSections: () => [
+        {
+          title: "Hiệu suất & GC",
+          items: [
+            "Loại bỏ ghép chuỗi template-key ở eligible (52% CPU) và khopNoi (8% CPU), chuyển sang cache theo tham chiếu object (WeakMap lồng nhau & bucket theo sweep).",
+          ],
+        },
+      ],
+    },
+    {
+      ver: "v1.2.3",
+      date: "Sửa lỗi MissingSlotError (slot.2053)",
+      getSections: () => [
+        {
+          title: "Sửa lỗi",
+          items: [
+            "Tự động lọc slot lỗi & bảo vệ world.slot/world.info khi vào game hoặc tải save khác bản đồ.",
+          ],
+        },
+      ],
+    },
     {
       ver: "v1.2.2",
       date: "Mở rộng Bến Vong Xuyên · Khắc vào chân linh (mục Căn cốt)",

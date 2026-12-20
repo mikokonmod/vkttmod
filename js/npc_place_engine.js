@@ -14,9 +14,7 @@ export function registerNpcPlaceEngine(modApi) {
   try {
     modApi.patch("core/character/nhan_mach_view", "placeLine", (orig) => {
       origPlaceLine = orig;
-      return function (...args) {
-        return orig.apply(this, args);
-      };
+      return orig;
     });
   } catch (e) {
     console.warn("[thien_dao_thanh_nhan] patch placeLine err:", e);

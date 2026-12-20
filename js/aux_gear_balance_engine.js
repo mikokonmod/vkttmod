@@ -814,55 +814,70 @@ export function registerAuxGearBalance(modApi, tuTien) {
     });
   } catch {}
 
+  const _auxFastCache = new WeakMap();
+  const _getAuxFastSnap = (run) => {
+    const now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+    const hit = _auxFastCache.get(run);
+    if (hit && (now - hit.ts) < 180) return hit;
+    const a = ensureAuxState(run);
+    const fb = computeActiveFormationBonuses(tuTien, run);
+    const spdPct = getVehicleSpeedPct(a.vehicle.lv) / 100;
+    const travelCut = Math.min(0.55, spdPct + (fb.travelBonus || 0) * 0.004 + (a.vehicle.awakeFly ? 0.1 : 0));
+    const pqStacks = run?.modData?.[MOD_ID]?.natalUpgrade?.form === "pha_quan" ? Math.min(60, Number(run.modData[MOD_ID].natalUpgrade.killStacks || 0)) : 0;
+    const elemDealBoost = getDiHoaElemLv(run, "kim") * 0.06 + getDiHoaElemLv(run, "loi") * 0.04 + getDiHoaElemLv(run, "hoa") * 0.03 + getDiHoaElemLv(run, "am") * 0.02;
+    let atkMul = 1;
+    if (fb.dmgDeal > 0) atkMul *= (1 + fb.dmgDeal / 100);
+    if (pqStacks > 0) atkMul *= (1 + pqStacks * 0.005);
+    if (elemDealBoost > 0) atkMul *= (1 + Math.min(0.6, elemDealBoost));
+    let tgtMul = 1;
+    if (fb.dmgTakenCut > 0) tgtMul *= Math.max(0.45, 1 - fb.dmgTakenCut / 100);
+    if (fb.enemyDmgCut > 0) tgtMul *= Math.max(0.55, 1 - fb.enemyDmgCut / 100);
+    const realm = Number(run?.nhanVat?.canhGioi || 0);
+    const modPower = calcPlayerModPower(run);
+    const baseScale = Math.min(1.5, Math.max(0.30, 0.30 + realm * 0.075 + Math.min(0.60, modPower * 0.004)));
+    const ntScale = Math.max(baseScale, 0.45) + 0.25;
+    const snap = { ts: now, travelMul: 1 - travelCut, atkMul, tgtMul, baseScale, ntScale };
+    _auxFastCache.set(run, snap);
+    return snap;
+  };
+  const _bossNameCache = new Map();
+  const _isBossName = (name) => {
+    if (!name) return false;
+    const s = String(name);
+    let r = _bossNameCache.get(s);
+    if (r === undefined) {
+      if (_bossNameCache.size > 512) _bossNameCache.clear();
+      r = BOSS_NAME_RE.test(s);
+      _bossNameCache.set(s, r);
+    }
+    return r;
+  };
+
   try {
     modApi?.modify?.("travelYears", (ctxOrVal) => {
       const val = (ctxOrVal && typeof ctxOrVal === "object" && "value" in ctxOrVal) ? Number(ctxOrVal.value) : Number(ctxOrVal);
+      if (!Number.isFinite(val)) return val;
       const run = safeGetRun(tuTien);
-      if (!run || !Number.isFinite(val)) return val;
-      const a = ensureAuxState(run);
-      const fb = computeActiveFormationBonuses(tuTien, run);
-      const spdPct = getVehicleSpeedPct(a.vehicle.lv) / 100;
-      let cut = spdPct + (fb.travelBonus || 0) * 0.004;
-      if (a.vehicle.awakeFly) cut += 0.1;
-      return Math.max(val * 0.4, val * (1 - Math.min(0.55, cut)));
+      if (!run) return val;
+      const snap = _getAuxFastSnap(run);
+      return Math.max(val * 0.4, val * snap.travelMul);
     });
   } catch {}
 
   try {
     modApi?.modify?.("damage", (ctxOrVal, maybeCtx) => {
-      const ctx = (ctxOrVal && typeof ctxOrVal === "object" && "value" in ctxOrVal) ? ctxOrVal : (maybeCtx || {});
-      const val = (ctxOrVal && typeof ctxOrVal === "object" && "value" in ctxOrVal) ? Number(ctxOrVal.value) : Number(ctxOrVal);
+      const isObj = ctxOrVal && typeof ctxOrVal === "object" && "value" in ctxOrVal;
+      const val = isObj ? Number(ctxOrVal.value) : Number(ctxOrVal);
+      if (!Number.isFinite(val) || val <= 0) return val;
+      const ctx = isObj ? ctxOrVal : (maybeCtx || {});
       const run = safeGetRun(tuTien);
-      if (!run || !Number.isFinite(val) || val <= 0) return val;
+      if (!run) return val;
+      const snap = _getAuxFastSnap(run);
       let dmg = val;
-      const fb = computeActiveFormationBonuses(tuTien, run);
-      const atkIsPlayer = ctx?.attacker?.ma === "ta";
-      const tgtIsPlayer = ctx?.target?.ma === "ta";
-
-      if (atkIsPlayer) {
-        if (fb.dmgDeal > 0) dmg *= (1 + fb.dmgDeal / 100);
-        const pqStacks = run?.modData?.[MOD_ID]?.natalUpgrade?.form === "pha_quan" ? Math.min(60, Number(run.modData[MOD_ID].natalUpgrade.killStacks || 0)) : 0;
-        if (pqStacks > 0) dmg *= (1 + pqStacks * 0.005);
-        const kimLv = getDiHoaElemLv(run, "kim");
-        const loiLv = getDiHoaElemLv(run, "loi");
-        const amLv = getDiHoaElemLv(run, "am");
-        const hoaElemLv = getDiHoaElemLv(run, "hoa");
-        const elemDealBoost = kimLv * 0.06 + loiLv * 0.04 + hoaElemLv * 0.03 + amLv * 0.02;
-        if (elemDealBoost > 0) dmg *= (1 + Math.min(0.6, elemDealBoost));
-      }
-      if (tgtIsPlayer) {
-        if (fb.dmgTakenCut > 0) dmg *= Math.max(0.45, 1 - fb.dmgTakenCut / 100);
-        if (fb.enemyDmgCut > 0) dmg *= Math.max(0.55, 1 - fb.enemyDmgCut / 100);
-      }
-
-      const mode = getBalanceMode(run);
-      const realm = Number(run?.nhanVat?.canhGioi || 0);
-      const modPower = calcPlayerModPower(run);
-      // Hợp nhất 3 chế độ thành 1 mức cố định tối đa x2.5
-      let scale = Math.min(1.5, Math.max(0.30, 0.30 + realm * 0.075 + Math.min(0.60, modPower * 0.004)));
-
-      const isNtFight = BOSS_NAME_RE.test(String(ctx?.target?.ten || '')) || BOSS_NAME_RE.test(String(ctx?.attacker?.ten || ''));
-      if (isNtFight) scale = Math.max(scale, 0.45) + 0.25;
+      if (ctx?.attacker?.ma === "ta") dmg *= snap.atkMul;
+      if (ctx?.target?.ma === "ta") dmg *= snap.tgtMul;
+      const isNtFight = _isBossName(ctx?.target?.ten) || _isBossName(ctx?.attacker?.ten);
+      let scale = isNtFight ? snap.ntScale : snap.baseScale;
       if (scale > 0) {
         if (atkIsPlayer && !tgtIsPlayer) {
           dmg /= (1 + scale * 0.65);

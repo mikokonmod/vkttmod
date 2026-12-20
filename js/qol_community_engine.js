@@ -383,21 +383,27 @@ export function cleanupDistantUnrelatedNpcs(api, run, opts = {}) {
   tier0.sort((a, b) => (b.dist - a.dist) || (a.nam - b.nam));
   tier1.sort((a, b) => (b.dist - a.dist) || (a.nam - b.nam));
 
-  const targetLiving = Math.max(40, Number(opts.targetLiving || 100));
-  // Luôn dọn các NPC chưa gặp ở xa khi tổng số NPC sống > targetLiving
+  const targetLiving = Math.max(30, Number(opts.targetLiving || 65));
+  const maxTier0 = Math.max(0, Number(opts.maxUnmet ?? 15));
+  const maxTier1 = Math.max(0, Number(opts.maxCasual ?? 25));
+  // Thu hẹp NPC chưa gặp không quan hệ ở xa (giữ tối đa maxTier0 hoặc khi tổng NPC sống <= targetLiving)
+  let tier0Left = tier0.length;
   for (const item of tier0) {
-    if (livingCount <= targetLiving) break;
+    if (livingCount <= targetLiving && tier0Left <= maxTier0) break;
     delete npcs[item.id];
     deletedUnrelated++;
     livingCount--;
+    tier0Left--;
   }
-  // Nếu vẫn vượt ngưỡng cao (vd > targetLiving + 20), tiếp tục dọn quen_biet sơ giao ở xa nhất
-  const softCap = targetLiving + 20;
+  // Thu hẹp NPC quen biết sơ giao không quan hệ/hảo cảm thấp ở xa (giữ tối đa maxTier1)
+  const softCap = targetLiving + 10;
+  let tier1Left = tier1.length;
   for (const item of tier1) {
-    if (livingCount <= softCap) break;
+    if (livingCount <= softCap && tier1Left <= maxTier1) break;
     delete npcs[item.id];
     deletedUnrelated++;
     livingCount--;
+    tier1Left--;
   }
 
   const remainingTotal = Object.keys(npcs).length;

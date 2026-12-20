@@ -989,16 +989,15 @@ export function registerEndgameExpansion(modApi, tuTien) {
     modApi.patch("core/character/stats", "effectiveStat", (orig) => {
       return function (nvOrRun, key, ...rest) {
         const base = orig.call(this, nvOrRun, key, ...rest);
+        if (key !== "an_tuc" && key !== "liem_tuc" && key !== "anTuc" && key !== "khang_tam_ma") return base;
         try {
           const run = tuTien?.state?.()?.run || tuTien?.game?.state?.run || (nvOrRun?.nhanVat ? nvOrRun : null);
           if (!run) return base;
           const b = computeAllEndgameBonuses(run);
-          if ((key === "an_tuc" || key === "liem_tuc" || key === "anTuc") && b.liem_tuc > 0) {
-            return Number(base || 0) + b.liem_tuc;
+          if (key === "khang_tam_ma") {
+            return b.khang_tam_ma > 0 ? Number(base || 0) + Math.round(b.khang_tam_ma * 100) : base;
           }
-          if (key === "khang_tam_ma" && b.khang_tam_ma > 0) {
-            return Number(base || 0) + Math.round(b.khang_tam_ma * 100);
-          }
+          return b.liem_tuc > 0 ? Number(base || 0) + b.liem_tuc : base;
         } catch {}
         return base;
       };

@@ -335,14 +335,23 @@ function _getMiHoNguLinhBonus(run, modId = "thien_dao_thanh_nhan") {
 let _cacheKey = "";
 let _cacheVal = null;
 
-export function computeSetAndHiddenBonuses(run, modId = "thien_dao_thanh_nhan") {
+export const _setBonusFastCache = new WeakMap();
+function computeSetAndHiddenBonuses(run, modId = "thien_dao_thanh_nhan") {
+  const _now = (typeof performance !== "undefined" && performance.now) ? performance.now() : Date.now();
+  if (run && typeof run === "object" && modId === "thien_dao_thanh_nhan") {
+    const _hit = _setBonusFastCache.get(run);
+    if (_hit && (_now - _hit.ts) < 150) return _hit.val;
+  }
   const nv = run?.nhanVat;
   const md = run?.modData?.[modId] || {};
   const eq = getEquippedItemIds(nv);
   const eqArr = [...eq].sort();
   const enhSig = eqArr.map((id) => getItemEnhanceMult(run, id, modId)).join(",");
   const key = `${isTamamoChar(run, md) ? 1 : 0}|${Math.max(1, Number(md?.ngoaiThan?.tails || md?.dao?.tamamoTails || 1))}|${nv?.theChat || ""}|${md?.physique?.subPhysiqueId || ""}|${md?.ngoaiThan?.theChat2?.currentId || ""}|${eqArr.join(",")}|${enhSig}`;
-  if (key === _cacheKey && _cacheVal) return _cacheVal;
+  if (key === _cacheKey && _cacheVal) {
+    if (run && typeof run === "object" && modId === "thien_dao_thanh_nhan") _setBonusFastCache.set(run, { ts: _now, val: _cacheVal });
+    return _cacheVal;
+  }
 
   const out = {
     hpPct: 0,
@@ -405,6 +414,7 @@ export function computeSetAndHiddenBonuses(run, modId = "thien_dao_thanh_nhan") 
 
   _cacheKey = key;
   _cacheVal = out;
+  if (run && typeof run === "object" && modId === "thien_dao_thanh_nhan") _setBonusFastCache.set(run, { ts: _now, val: out });
   return out;
 }
 
