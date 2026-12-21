@@ -33,7 +33,10 @@ function u8ToB64(u8) {
 }
 
 async function sha256B64(bufOrU8) {
-  const bytes = bufOrU8 instanceof Uint8Array ? bufOrU8 : new Uint8Array(bufOrU8);
+  let bytes;
+  if (bufOrU8 instanceof Uint8Array) bytes = bufOrU8;
+  else if (typeof Blob !== "undefined" && bufOrU8 instanceof Blob) bytes = new Uint8Array(await bufOrU8.arrayBuffer());
+  else bytes = new Uint8Array(bufOrU8);
   const digest = await crypto.subtle.digest("SHA-256", bytes);
   return u8ToB64(new Uint8Array(digest));
 }
