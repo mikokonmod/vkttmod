@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.9"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.10"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.9");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.10");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1227,6 +1227,19 @@ export function mountChangelogDom(container) {
   container.append(head);
 
   const versions = [
+    {
+      ver: "v1.2.10",
+      date: "Sửa lỗi co lưới kinh mạch & mất huyệt đạo khi đột phá thể chất",
+      getSections: () => [
+        {
+          title: "Sửa lỗi Kinh Mạch khi Đột Phá Thể Chất",
+          items: [
+            "Gọi ua(n) đồng bộ khuon2 (theo mrExtraRings) trước và sau khi chuyển thể chất trong evolve_physique / evolve_base (main.js), tránh co lưới hoặc đá nhầm mảnh kinh mạch về túi đồ.",
+            "Sửa En() ánh xạ giữ nguyên huyệt đạo mở thêm (huyetThem) theo tọa độ tương đối thay vì xóa trắng.",
+          ],
+        },
+      ],
+    },
     {
       ver: "v1.2.9",
       date: "Sửa triệt để item đặc trưng tông môn ở Tàng Kinh Các / Bảo Khố · Dọn cảnh báo mod",
