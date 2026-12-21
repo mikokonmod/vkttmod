@@ -1,10 +1,10 @@
 id: thien_dao_thanh_nhan
 name: Thiên Đạo Thánh Nhân
-version: 1.2.10
+version: 1.2.11
 api_version: 1
 author: Ngọc Diện Kim Sắc (玉藻の前)
 description: |
-  [v1.2.10] Tối ưu sâu theo báo cáo perf v1.2.6 (effectiveStat, placeLine, computeMeridians, modify:damage, travelYears) + cân bằng giới hạn NPC (thu hẹp NPC không quan hệ còn 65 sống / 15 chưa gặp / 25 sơ giao; tăng NPC quan trọng lên 60 quét / 45 thư / 16 ký ức / 4 sự kiện mỗi năm; giữ nguyên NPC AI) + cập nhật Change Log trong menu.
+  [v1.2.11] Tối ưu sâu theo báo cáo perf v1.2.6 (effectiveStat, placeLine, computeMeridians, modify:damage, travelYears) + cân bằng giới hạn NPC (thu hẹp NPC không quan hệ còn 65 sống / 15 chưa gặp / 25 sơ giao; tăng NPC quan trọng lên 60 quét / 45 thư / 16 ký ức / 4 sự kiện mỗi năm; giữ nguyên NPC AI) + cập nhật Change Log trong menu.
   [v1.2.6] Tối ưu sâu cho điện thoại: cache tĩnh world.info(slot), lọc sớm inline 5 tag vùng (cap_nen, dia_hinh, quoc_gia, toc_yeu, the_luc) ngay trong pickEncounterFor & eligible trước khi gọi logic gốc/clone requires, đổi cache eligible sang giới hạn theo từng slot (96 slot, không xóa trắng toàn bộ cache khi vượt ngưỡng).
   [v1.2.5] Tối ưu hiệu suất tối đa ở core/encounter/director: thay thế pickEncounterFor bằng noiIndex (bỏ spread [...encounters.values()].filter và closure LQe từng chiếm 81.6% CPU), thêm cache O(1) cho activeNodeCount (bỏ quét for-in run.nodes cho từng event), sửa điều kiện lọc sớm !r && tags.canh_gioi trong eligible; nâng bộ tự cập nhật lên 1.2.5.
   [v1.2.4] Tối ưu diệt lag CPU & GC trong main.js: bỏ ghép chuỗi template-key ở cache eligible (từng chiếm ~52% CPU / 16.000 key) và cache khopNoi (từng chiếm ~8% CPU), chuyển sang cache theo tham chiếu object (WeakMap lồng nhau & bucket theo sweep), thêm lọc sớm tags.canh_gioi; đồng bộ CURRENT_VERSION bộ tự cập nhật lên 1.2.4.

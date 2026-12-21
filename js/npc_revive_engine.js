@@ -132,9 +132,22 @@ export function reviveNpc(run, npcId, api, ensureRootStore, ensureDaoState) {
   delete npc.killedBy;
   delete npc.trip;
 
-  // Đưa NPC về vị trí hiện tại của nhân vật
+  // Giữ nguyên phủ đệ/nhà ở cũ (npc.home); chỉ cập nhật noiO/seen về vị trí hiện tại để gặp ngay
+  if (!npc.home) {
+    let fallbackHome = slot || undefined;
+    try {
+      const fam = run.family?.members;
+      if (Array.isArray(fam) && fam.includes(npcId)) {
+        for (const mid of fam) {
+          if (mid === npcId) continue;
+          const m = run.npc?.[mid];
+          if (m && m.song && m.home) { fallbackHome = m.home; break; }
+        }
+      }
+    } catch {}
+    if (fallbackHome) npc.home = fallbackHome;
+  }
   if (slot) {
-    npc.home = slot;
     npc.noiO = slot;
     npc.namGapCuoi = nowYear;
     npc.seen = {
@@ -145,6 +158,36 @@ export function reviveNpc(run, npcId, api, ensureRootStore, ensureDaoState) {
       via: "gap",
     };
   }
+
+  // Khôi phục lại ghế nhân sự trong tông môn / gia tộc (run.factionSeats) nếu NPC vẫn thuộc thế lực
+  let restoredSeat = null;
+  try {
+    if (npc.theLuc && npc.factionRank) {
+      run.factionSeats = run.factionSeats || {};
+      const seats = run.factionSeats[npc.theLuc] || (run.factionSeats[npc.theLuc] = {});
+      let existingKey = null;
+      for (const [k, v] of Object.entries(seats)) {
+        if (v === npcId) { existingKey = k; break; }
+      }
+      if (existingKey) {
+        npc.seat = existingKey;
+        restoredSeat = existingKey;
+      } else if (npc.seat && !seats[npc.seat]) {
+        seats[npc.seat] = npcId;
+        restoredSeat = npc.seat;
+      } else {
+        for (let idx = 0; idx < 100; idx++) {
+          const cand = `${npc.factionRank}.${idx}`;
+          if (!seats[cand]) {
+            seats[cand] = npcId;
+            npc.seat = cand;
+            restoredSeat = cand;
+            break;
+          }
+        }
+      }
+    }
+  } catch {}
 
   // Cộng +100 năm thọ nguyên và đảm bảo sống tiếp tối thiểu 100 năm từ năm hiện tại
   const baseTho = getBaseLifespan(npc);
@@ -158,7 +201,7 @@ export function reviveNpc(run, npcId, api, ensureRootStore, ensureDaoState) {
   return {
     ok: true,
     name,
-    msg: `✨ Đã hồi sinh ${name} tại vị trí hiện tại (+100 năm thọ nguyên, giữ nguyên quan hệ cũ)!`,
+    msg: `✨ Đã hồi sinh ${name} (+100 năm thọ nguyên, giữ nguyên quan hệ & phủ đệ${restoredSeat ? `, khôi phục ghế ${restoredSeat}` : ""}!`,
   };
 }
 

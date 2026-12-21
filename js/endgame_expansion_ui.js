@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.10"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.11"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.10");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.11");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1227,6 +1227,25 @@ export function mountChangelogDom(container) {
   container.append(head);
 
   const versions = [
+    {
+      ver: "v1.2.11",
+      date: "Sửa hồi sinh NPC mất ghế/phủ đệ · Sửa crash Không có slot (slot.0405)",
+      getSections: () => [
+        {
+          title: "Sửa hồi sinh NPC (npc_revive_engine.js)",
+          items: [
+            "Giữ nguyên nhà ở/phủ đệ cũ (npc.home) thay vì ghi đè bằng vị trí hiện tại; tự suy ra nhà ở từ thành viên gia đình đang sống nếu thiếu.",
+            "Tự động khôi phục lại ghế nhân sự trong run.factionSeats[npc.theLuc] (vd: elder.1) khi hồi sinh NPC vẫn thuộc tông môn/gia tộc.",
+          ],
+        },
+        {
+          title: "Sửa lỗi Không có slot (main.js)",
+          items: [
+            "Bọc an toàn world.info() trả về dữ liệu rỗng hợp lệ thay vì văng lỗi 'Không có slot slot.0405' khi bản đồ tùy chỉnh thiếu các slot cũ mà save/hàm iD() gọi tới.",
+          ],
+        },
+      ],
+    },
     {
       ver: "v1.2.10",
       date: "Sửa lỗi co lưới kinh mạch & mất huyệt đạo khi đột phá thể chất",
