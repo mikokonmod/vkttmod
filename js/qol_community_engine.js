@@ -1102,10 +1102,15 @@ export function patchVanillaLuyenCheSubs(modApi, api) {
         if (!Array.isArray(res) || res.length === 0) return res;
         if (_iqCache && _iqCache.has(res)) return _iqCache.get(res);
         const _sig = res.length + "|" + (res[0]?.id || "") + "|" + (res[res.length - 1]?.id || "");
-        if (globalThis.__tdIqSigCache && globalThis.__tdIqSigCache.has(_sig)) {
-          const cached = globalThis.__tdIqSigCache.get(_sig);
+        const _sigMap = globalThis.__tdIqSigCache || (globalThis.__tdIqSigCache = new Map());
+        if (_sigMap.has(_sig)) {
+          const cached = _sigMap.get(_sig);
           if (cached.len === res.length && cached.first === res[0]?.id) {
-            return cached.out || (cached.hasSub ? res.filter((it) => !isSubItemId(it?.id)) : res);
+            if (cached.out) return cached.out;
+            const _fout = cached.hasSub ? res.filter((it) => !isSubItemId(it?.id)) : res;
+            cached.out = _fout;
+            if (_iqCache) _iqCache.set(res, _fout);
+            return _fout;
           }
         }
         let hasSub = false;
@@ -1114,7 +1119,8 @@ export function patchVanillaLuyenCheSubs(modApi, api) {
         }
         const out = hasSub ? res.filter((it) => !isSubItemId(it?.id)) : res;
         if (_iqCache) _iqCache.set(res, out);
-        (globalThis.__tdIqSigCache = globalThis.__tdIqSigCache || new Map()).set(_sig, { len: res.length, first: res[0]?.id, hasSub });
+        if (_sigMap.size > 256) _sigMap.clear();
+        _sigMap.set(_sig, { len: res.length, first: res[0]?.id, hasSub, out });
         return out;
       };
     });

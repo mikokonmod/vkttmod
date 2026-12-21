@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.7"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.8"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.7");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.8");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1228,12 +1228,33 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
+      ver: "v1.2.8",
+      date: "Khôi phục item đặc trưng tông môn · Tối ưu hiệu suất",
+      getSections: () => [
+        {
+          title: "Bảo Khố & Tàng Kinh Các tông môn",
+          items: [
+            "Khôi phục lại nguồn item đặc trưng tông môn bản gốc (bao_kho_phap_khi và tang_kinh_cac) trong Bảo Khố và Tàng Kinh Các, đồng thời giữ nguyên toàn bộ item do mod thêm vào.",
+            "Tự động khử trùng lặp itemId trong buildShopView (giữ bản gốc có điều kiện cấp bậc/môn phái nếu trùng).",
+          ],
+        },
+        {
+          title: "Tối ưu hiệu suất",
+          items: [
+            "itemQueryPool (qol_community_engine.js): lưu trực tiếp mảng đã lọc vào __tdIqSigCache và giới hạn kích thước cache (256 mục) để tránh chạy lại .filter() và giảm rác bộ nhớ.",
+            "computeMeridians (ngoai_than_engine.js): thêm cache WeakMap TTL 200ms cho kiểm tra Tamamo nhằm giảm chi phí lặp lại trên hàng chục nghìn lượt tính kinh mạch.",
+          ],
+        },
+      ],
+    },
+    {
       ver: "v1.2.7",
       date: "Tối ưu sâu hiệu suất (PC & điện thoại) · Cân bằng lại giới hạn NPC",
       getSections: () => [
         {
           title: "Cân bằng hệ thống NPC",
           items: [
+            "Phá bỏ giới hạn con nuôi (main.js): gỡ bỏ giới hạn tối đa 3 con nuôi (ADOPT_MAX) và thời gian chờ 10 năm giữa các lần nhận nuôi (ADOPT_COOLDOWN); vẫn giữ các điều kiện hợp lệ khác (kiếp mới, đủ tuổi, không bị truy nã, đủ linh thạch quyên góp ở Thiện đường, NPC dưới 18 tuổi).",
             "Thu hẹp giới hạn NPC không có quan hệ (qol_community_engine.js): giảm ngưỡng giữ NPC sống từ 100 → 65 (softCap 120 → 75), giữ tối đa 15 NPC chưa gặp ở xa và 25 NPC quen biết sơ giao (không hảo cảm, không quan hệ); tuyệt đối bảo toàn NPC thân thiết, cùng vị trí/môn phái hoặc được mod tham chiếu.",
             "Tăng giới hạn cho NPC quan trọng (npc_living_engine.js): quét tối đa 60 NPC (cũ 30), hộp thư 45 thư (cũ 25), ký ức 16 dòng/NPC (cũ 8), tối đa 4 sự kiện/năm (cũ 2); giảm thời gian chờ sự kiện cho đạo lữ/sư đồ/tri kỷ/kết nghĩa xuống 6 năm (hồi sinh: 4 năm), mở ngưỡng bằng hữu từ hảo cảm 30.",
             "Giữ nguyên NPC có hồn AI (npc_ai_engine.js) như hiện tại.",
