@@ -1132,12 +1132,12 @@ export function mountChungDaoPathsDom(container, tuTien, rerender) {
 export function mountChangelogDom(container) {
   const head = el("div", "nl-card accent");
   head.append(
-    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.8"),
+    el("strong", null, "📝 Change Log · Thiên Đạo Thánh Nhân v1.2.9"),
     el("div", "nl-muted", "Các phiên bản tự động thu gọn để tải nhanh — nhấn vào từng phiên bản để mở rộng nội dung chi tiết.")
   );
   const updRow = el("div", null);
   updRow.style.cssText = "display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px;";
-  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.8");
+  const updStatus = el("span", "nl-muted", "Phiên bản hiện tại: v1.2.9");
   const updBtn = document.createElement("button");
   updBtn.type = "button";
   updBtn.className = "nl-btn primary";
@@ -1227,6 +1227,27 @@ export function mountChangelogDom(container) {
   container.append(head);
 
   const versions = [
+    {
+      ver: "v1.2.9",
+      date: "Sửa triệt để item đặc trưng tông môn ở Tàng Kinh Các / Bảo Khố · Dọn cảnh báo mod",
+      getSections: () => [
+        {
+          title: "Sửa lỗi Tàng Kinh Các & Bảo Khố",
+          items: [
+            "Sửa nốt khối mã trùng lặp __tdtnV121Ready trong main.js vốn vẫn xóa hai nguồn bao_kho_phap_khi và tang_kinh_cac khi vào game; chủ động đảm bảo hai nguồn này luôn nằm đầu danh sách lựa chọn.",
+            "Giữ nguyên toàn bộ item do mod thêm vào và khử trùng lặp itemId trong buildShopView.",
+          ],
+        },
+        {
+          title: "Dọn cảnh báo mod (tien_gioi_items.js, tien_gioi_events.js)",
+          items: [
+            "Chuẩn hóa canh_gioi (Tiên phẩm → 4, Thần phẩm → 5, Nghịch Thiên → 2) và giới hạn linh_luc = 1.25 cho các pháp khí / công pháp Tiên Giới có chiêu (tg_pk_01..20, tg_cp_01..14).",
+            "Gỡ tag 'tran' khỏi sự kiện ev.thien_dao_thanh_nhan_tg_dao_chuong.tinh.buong_tay để hết cảnh báo giá { bac } ở thôn/trấn.",
+            "Đã đối chiếu tương thích 100% với mã nguồn game v0.3.4 (index-CqShgQtB.js): toàn bộ 11 hook __tuTienPatch, core/character/adoption, bao_kho_phap_khi, tang_kinh_cac và Blob SHA-256 đều hoạt động đúng.",
+          ],
+        },
+      ],
+    },
     {
       ver: "v1.2.8",
       date: "Khôi phục item đặc trưng tông môn · Tối ưu hiệu suất",

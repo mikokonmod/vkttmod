@@ -4,7 +4,7 @@
 // -> sao lưu bản cũ vào `tdtn-cap-nhat` -> ghi đè vào `tu-tien-mods` -> báo Service Worker `mod-changed`.
 
 const MOD_ID = "thien_dao_thanh_nhan";
-const CURRENT_VERSION = "1.2.8";
+const CURRENT_VERSION = "1.2.9";
 const UPDATE_JSON_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/update.json";
 const RAW_BASE_URL = "https://raw.githubusercontent.com/mikokonmod/vkttmod/main/";
 const PUBLIC_KEY_SPKI_B64 = "MCowBQYDK2VwAyEATDrPP+fZsvZwvfLr+5PKSbJZHZjm8dPOtgBGpsonQH0=";
@@ -217,7 +217,7 @@ export async function downloadAndInstallUpdate(remote, onProgress) {
     const buf = await resp.arrayBuffer();
     const gotHash = await sha256B64(buf);
     if (gotHash !== remote.files[relPath]) {
-      throw new Error(`File ${relPath} sai mã SHA-256, đã hủy cập nhật.`);
+      throw new Error(`File ${relPath} sai mã SHA-256 (tải=${gotHash.slice(0,8)} ≠ manifest=${String(remote.files[relPath]||"").slice(0,8)}), đã hủy cập nhật.`);
     }
     nextFiles[relPath] = buf;
   }
