@@ -507,7 +507,7 @@ function __runNativeUiTick(tuTien) {
     const md = run?.modData?.[EE_MOD_ID] || {};
 
     // A) Fix "Thần phẩm" -> "Nghịch Thiên" inside open item detail when item is upgraded to grade 8+
-    const dialogs = document.querySelectorAll(".bnv-the-noi, .bnv-vat-modal, [role='dialog'], div, section, aside");
+    const dialogs = document.querySelectorAll(".bnv-the-noi, .bnv-vat-modal, [role='dialog'], div[class*='modal'], div[class*='dialog']");
     for (const dlg of dialogs) {
       if (dlg.children.length === 0) continue;
       const txt = dlg.textContent || "";
@@ -531,7 +531,7 @@ function __runNativeUiTick(tuTien) {
     }
 
     // B) Hook native "Dị hỏa" & "Bản mệnh" modals
-    const headers = document.querySelectorAll("h1,h2,h3,h4,div,span,strong,b");
+    const _openModals = document.querySelectorAll("[role='dialog'], div[class*='modal'], div[class*='dialog']"); const headers = _openModals.length ? Array.from(_openModals).flatMap(m => Array.from(m.querySelectorAll("h1,h2,h3,h4,strong,b"))) : [];
     for (const el of headers) {
       if (el.children.length !== 0) continue;
       const txt = el.textContent.trim();
@@ -593,7 +593,7 @@ export function installNativeUiHooks(tuTien) {
     let timer = null;
     const obs = new MutationObserver(() => {
       if (timer || document.hidden) return;
-      timer = setTimeout(() => { timer = null; __runNativeUiTick(tuTien); }, 200);
+      timer = setTimeout(() => { timer = null; __runNativeUiTick(tuTien); }, 450);
     });
     obs.observe(document.body, { childList: true, subtree: true });
     globalThis.__tdNativeUiObs = obs;

@@ -102,6 +102,7 @@ function makeCard(borderColor = "rgba(180,140,80,.35)") {
 
 let _showNatalStats = false;
 let _showDiHoaStats = false;
+let _ntFuseId = "";
 function fmtDvBonus(rDef, lv) {
   if (!rDef || !Array.isArray(rDef.values)) return "";
   const idx = Math.max(0, Math.min(rDef.values.length - 1, (Number(lv || 1) - 1)));
@@ -1228,6 +1229,30 @@ export function mountChangelogDom(container) {
 
   const versions = [
     {
+      ver: "v1.2.12",
+      date: "Sửa lỗi enemySheet.guard, HUD Gia Phả, Bản Mệnh/Changelog & tối ưu hiệu suất Mobile",
+      getSections: () => [
+        {
+          title: "Sửa lỗi & ổn định",
+          items: [
+            "Sửa lỗi modifier enemySheet.guard vượt ngưỡng 0.6 (giới hạn an toàn [0, 0.6]) và vá lỗi tham chiếu biến trong damage modifier khi đánh Boss Hardcore.",
+            "Bọc bảo vệ GenealogyTab (Gia Phả) tránh sập HUD với lỗi Cannot read properties of undefined (reading 'slice').",
+            "Sửa lỗi Ngự Linh thôn phệ bị kẹt tối đa 2 dòng khi đã mở cả 4 dòng (mở rộng giới hạn passiveSlots theo đúng số dòng đã mở tối đa 4).",
+            "Sửa lỗi ReferenceError: _ntFuseId is not defined khi mở panel Nâng Cấp Bản Mệnh Pháp Bảo (mountNatalUpgradeDom).",
+            "Sửa lỗi TypeError: v.getSections is not a function khi bấm mở mục v1.2.12 trong Changelog.",
+          ],
+        },
+        {
+          title: "Tối ưu hiệu suất & Kho Đồ",
+          items: [
+            "Tối ưu mạnh hiệu suất điện thoại & save giữa game: loại bỏ quét toàn bộ DOM div/span trong vòng lặp MutationObserver, chỉ quét ảnh Ngoại Thần khi vào trận, tăng debounce DOM bus từ 60ms lên 150ms.",
+            "Thêm bộ lọc tìm kiếm, Loại và Phẩm chất (P1–P8) trong Kho Đồ; thu nhỏ ô vật phẩm (64px) gọn gàng hơn.",
+            "Tối ưu cache O(1) cho realmFactor (giảm tải đáng kể khi chạy hàng triệu lượt tính toán trong trận/bản đồ).",
+          ],
+        },
+      ],
+    },
+    {
       ver: "v1.2.11",
       date: "Sửa hồi sinh NPC mất ghế/phủ đệ · Sửa crash Không có slot (slot.0405)",
       getSections: () => [
@@ -1645,7 +1670,8 @@ export function mountChangelogDom(container) {
         if (!body) {
           body = el("div", null);
           body.style.cssText = "margin-top:8px;padding-top:6px;border-top:1px dashed rgba(92,59,30,.2);";
-          for (const sec of v.getSections()) {
+          const secs = typeof v.getSections === "function" ? v.getSections() : (Array.isArray(v.items) ? [{ title: v.title || "Nội dung", items: v.items }] : []);
+          for (const sec of secs) {
             body.append(el("strong", null, sec.title));
             const ul = document.createElement("ul");
             ul.style.cssText = "margin:4px 0 8px 18px;padding:0;font-size:12.5px;line-height:1.45;";
